@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "baseline_version": "1.0.0",
+  "repository": {
+    "root": "."
+  },
+  "repository_tools": [],
+  "analysis_skills": [
+    {
+      "name": "requirements-review",
+      "applied": true,
+      "evidence": "AGENTS.md, README.md, docs/architecture.md, and the JSONL/config schemas define observable CLI, baseline-test, and output requirements."
+    },
+    {
+      "name": "architecture-review",
+      "applied": true,
+      "evidence": "docs/architecture.md and the internal/gomut package show CLI, config, orchestration, discovery, execution, output, and support boundaries."
+    },
+    {
+      "name": "change-impact-review",
+      "applied": true,
+      "evidence": "Callers and consumers were traced through cmd/gomut, internal/gomut, integration tests, README/docs, .gomut.yaml, and CI."
+    },
+    {
+      "name": "security-review",
+      "applied": true,
+      "evidence": "The CLI trust boundary, filesystem isolation, subprocess execution, output paths, git diff input, and secret scanning in Makefile/CI were reviewed; no authentication or stored personal data is present."
+    },
+    {
+      "name": "whitebox-risk-based-test",
+      "applied": true,
+      "evidence": "Risk review covered mutation discovery/application, baseline go test, sequential/parallel execution, timeout/classification, isolation, diff mode, and JSONL/HTML/SARIF output."
+    },
+    {
+      "name": "api-compatibility-review",
+      "applied": true,
+      "evidence": "The public CLI flags/subcommand, YAML config, JSONL contract, JSON schemas, README, and integration tests were reviewed for compatibility boundaries."
+    },
+    {
+      "name": "concurrency-review",
+      "applied": true,
+      "evidence": "executor.go parallel workers, ordered result collection, context cancellation, timeout handling, and isolation ownership were reviewed; go test -race ./... passed."
+    },
+    {
+      "name": "test-quality-review",
+      "applied": true,
+      "evidence": "Existing unit/integration tests were checked against repository testing-guidelines.md, including testify, AAA, t.Run, CLI behavior, output streams, filters, diff mode, and parallel execution."
+    }
+  ],
+  "mechanical_checks": [
+    {
+      "id": "go-test",
+      "command": "go test ./...",
+      "required": true,
+      "when": "Every Go change"
+    },
+    {
+      "id": "go-test-race",
+      "command": "go test -race ./...",
+      "required": true,
+      "when": "Changes touching parallel execution, shared state, cancellation, or test isolation; recommended for all Go changes"
+    },
+    {
+      "id": "go-vet",
+      "command": "go vet ./...",
+      "required": true,
+      "when": "Every Go change"
+    },
+    {
+      "id": "make-lint",
+      "command": "make lint",
+      "required": true,
+      "when": "Every source, test, documentation, or configuration change; requires repository-installed tools"
+    },
+    {
+      "id": "make-fmt",
+      "command": "make fmt",
+      "required": true,
+      "when": "Every source, test, documentation, or configuration change; requires repository-installed tools"
+    },
+    {
+      "id": "git-diff-check",
+      "command": "git diff --check",
+      "required": true,
+      "when": "Every change"
+    },
+    {
+      "id": "cli-jsonl-smoke",
+      "command": "go run ./cmd/gomut ./sample --jsonl --progress=off",
+      "required": true,
+      "when": "Changes affecting CLI, mutation execution, or JSONL output"
+    }
+  ],
+  "must_quality": [
+    {
+      "id": "requirements",
+      "rule": "Requested behavior and the repository's CLI, config, mutation, baseline-test, and JSONL output contracts are demonstrably satisfied",
+      "severity": "critical"
+    },
+    {
+      "id": "build-and-tests",
+      "rule": "The Go module builds, go test and go vet pass, and concurrency-sensitive changes pass the race detector",
+      "severity": "critical"
+    },
+    {
+      "id": "regression",
+      "rule": "Existing supported package, diff, isolation, parallel, filtering, report, and output-stream behavior is not unintentionally broken",
+      "severity": "critical"
+    },
+    {
+      "id": "repository-conventions",
+      "rule": "AGENTS.md, docs/testing-guidelines.md, public schemas, formatter/linter rules, and CI expectations are respected",
+      "severity": "major"
+    },
+    {
+      "id": "security",
+      "rule": "No critical security defect, secret exposure, unsafe path handling, command injection, or unbounded resource abuse is introduced",
+      "severity": "critical"
+    }
+  ],
+  "performance_quality": [
+    {
+      "id": "mutation-throughput",
+      "rule": "Mutation execution remains reasonably bounded and parallel execution does not introduce avoidable resource amplification",
+      "severity": "non_blocking"
+    },
+    {
+      "id": "simplicity",
+      "rule": "Keep responsibilities, names, and tests easy to understand and evolve",
+      "severity": "non_blocking"
+    }
+  ],
+  "critical_defects": [
+    "Security compromise, secret exposure, command/path injection, or unsafe subprocess behavior",
+    "Data loss, corruption, or failure to preserve the user's working tree during isolation",
+    "Required CLI/config/output behavior missing or a public contract broken without an approved compatibility decision",
+    "Baseline tests not passing before mutation execution"
+  ],
+  "assumptions": [
+    "Go 1.26 or newer is required by go.mod and AGENTS.md.",
+    "golangci-lint, dprint, and gitleaks are repository tooling requirements because CI and Makefile invoke them.",
+    "No repository-specific inspection tool is needed: stable build, test, race, vet, lint, format, secret, diff, schema, and integration oracles already exist.",
+    "graphify structural analysis is available in graphify-out/graph.json and GRAPH_REPORT.md; it reports 773 nodes, 1516 edges, 44 communities, and no import cycles. Its inferred edges remain advisory and were cross-checked against repository files.",
+    "No ask devin tool was exposed in this environment; its absence did not prevent repository analysis."
+  ]
+}

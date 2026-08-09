@@ -3,6 +3,14 @@ mutations.jsonl
 report.html
 report.sarif
 .cache/
+.codex/
+# Keep the persistent graph and its human-readable report; ignore generated
+# visualizations, caches, runtime metadata, and local interpreter state.
+graphify-out/*
+!graphify-out/GRAPH_REPORT.md
+!graphify-out/graph.json
+
+.quality/state.json
 
 .dev-workflow-phase/
 .worktree
