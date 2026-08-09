@@ -10,8 +10,6 @@ graphify-out/*
 !graphify-out/GRAPH_REPORT.md
 !graphify-out/graph.json
 
-.quality/state.json
-
 .dev-workflow-phase/
 .worktree
 docs/reviews
