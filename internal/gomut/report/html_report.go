@@ -140,7 +140,9 @@ func loadSource(path string, cache map[string]cachedSource) (cachedSource, bool)
 
 	raw, err := os.ReadFile(path)
 	if err != nil {
-		cache[path] = cachedSource{ok: false}
+		cache[path] = cachedSource{
+			ok: false,
+		}
 
 		return cachedSource{}, false
 	}

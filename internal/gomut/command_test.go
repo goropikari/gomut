@@ -23,7 +23,10 @@ func TestResolveTarget(t *testing.T) {
 
 		// Assert
 		require.NoError(t, err)
-		assert.Equal(t, result.Target{Mode: result.TargetModePackage, Value: "./internal/foo"}, target)
+		assert.Equal(t, result.Target{
+			Mode:  result.TargetModePackage,
+			Value: "./internal/foo",
+		}, target)
 	})
 
 	t.Run("given ./... as the target, it returns package mode", func(t *testing.T) {
@@ -32,7 +35,10 @@ func TestResolveTarget(t *testing.T) {
 
 		// Assert
 		require.NoError(t, err)
-		assert.Equal(t, result.Target{Mode: result.TargetModePackage, Value: "./..."}, target)
+		assert.Equal(t, result.Target{
+			Mode:  result.TargetModePackage,
+			Value: "./...",
+		}, target)
 	})
 
 	t.Run("given a diff range, it returns diff mode", func(t *testing.T) {
@@ -41,7 +47,10 @@ func TestResolveTarget(t *testing.T) {
 
 		// Assert
 		require.NoError(t, err)
-		assert.Equal(t, result.Target{Mode: result.TargetModeDiff, Value: "HEAD~1..HEAD"}, target)
+		assert.Equal(t, result.Target{
+			Mode:  result.TargetModeDiff,
+			Value: "HEAD~1..HEAD",
+		}, target)
 	})
 
 	t.Run("given no target, it returns a helpful error", func(t *testing.T) {
@@ -325,7 +334,10 @@ func TestRecordJSONIncludesMutationReplacementDetails(t *testing.T) {
 	t.Run("given a mutation record, it serializes original and replacement", func(t *testing.T) {
 		// Arrange
 		record := result.Record{
-			Target: result.Target{Mode: result.TargetModePackage, Value: "./sample"},
+			Target: result.Target{
+				Mode:  result.TargetModePackage,
+				Value: "./sample",
+			},
 			Mutation: result.MutationMetadata{
 				File:        "sample.go",
 				Line:        18,
@@ -348,7 +360,10 @@ func TestRecordJSONIncludesMutationReplacementDetails(t *testing.T) {
 	t.Run("given a control flow mutation record, it serializes the control_flow kind", func(t *testing.T) {
 		// Arrange
 		record := result.Record{
-			Target: result.Target{Mode: result.TargetModePackage, Value: "./sample"},
+			Target: result.Target{
+				Mode:  result.TargetModePackage,
+				Value: "./sample",
+			},
 			Mutation: result.MutationMetadata{
 				File:        "sample.go",
 				Line:        12,
@@ -371,7 +386,10 @@ func TestRecordJSONIncludesMutationReplacementDetails(t *testing.T) {
 	t.Run("given a loop control mutation record, it serializes the loop_control kind", func(t *testing.T) {
 		// Arrange
 		record := result.Record{
-			Target: result.Target{Mode: result.TargetModePackage, Value: "./sample"},
+			Target: result.Target{
+				Mode:  result.TargetModePackage,
+				Value: "./sample",
+			},
 			Mutation: result.MutationMetadata{
 				File:        "sample.go",
 				Line:        24,
@@ -394,7 +412,10 @@ func TestRecordJSONIncludesMutationReplacementDetails(t *testing.T) {
 	t.Run("given an assignment arithmetic mutation record, it serializes the assignment_arithmetic kind", func(t *testing.T) {
 		// Arrange
 		record := result.Record{
-			Target: result.Target{Mode: result.TargetModePackage, Value: "./sample"},
+			Target: result.Target{
+				Mode:  result.TargetModePackage,
+				Value: "./sample",
+			},
 			Mutation: result.MutationMetadata{
 				File:        "sample.go",
 				Line:        52,
@@ -417,7 +438,10 @@ func TestRecordJSONIncludesMutationReplacementDetails(t *testing.T) {
 	t.Run("given an inc/dec mutation record, it serializes the inc_dec kind", func(t *testing.T) {
 		// Arrange
 		record := result.Record{
-			Target: result.Target{Mode: result.TargetModePackage, Value: "./sample"},
+			Target: result.Target{
+				Mode:  result.TargetModePackage,
+				Value: "./sample",
+			},
 			Mutation: result.MutationMetadata{
 				File:        "sample.go",
 				Line:        58,
@@ -440,7 +464,10 @@ func TestRecordJSONIncludesMutationReplacementDetails(t *testing.T) {
 	t.Run("given a return mutation record, it serializes the return kind", func(t *testing.T) {
 		// Arrange
 		record := result.Record{
-			Target: result.Target{Mode: result.TargetModePackage, Value: "./sample"},
+			Target: result.Target{
+				Mode:  result.TargetModePackage,
+				Value: "./sample",
+			},
 			Mutation: result.MutationMetadata{
 				File:        "sample.go",
 				Line:        22,
@@ -463,7 +490,10 @@ func TestRecordJSONIncludesMutationReplacementDetails(t *testing.T) {
 	t.Run("given a nil check mutation record, it serializes the nil_check kind", func(t *testing.T) {
 		// Arrange
 		record := result.Record{
-			Target: result.Target{Mode: result.TargetModePackage, Value: "./sample"},
+			Target: result.Target{
+				Mode:  result.TargetModePackage,
+				Value: "./sample",
+			},
 			Mutation: result.MutationMetadata{
 				File:        "sample.go",
 				Line:        31,
@@ -486,7 +516,10 @@ func TestRecordJSONIncludesMutationReplacementDetails(t *testing.T) {
 	t.Run("given a boolean literal mutation record, it serializes the boolean_literal kind", func(t *testing.T) {
 		// Arrange
 		record := result.Record{
-			Target: result.Target{Mode: result.TargetModePackage, Value: "./sample"},
+			Target: result.Target{
+				Mode:  result.TargetModePackage,
+				Value: "./sample",
+			},
 			Mutation: result.MutationMetadata{
 				File:        "sample.go",
 				Line:        40,

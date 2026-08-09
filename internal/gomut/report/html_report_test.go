@@ -32,7 +32,10 @@ func TestWriteHTML(t *testing.T) {
 
 		records := []result.Record{
 			{
-				Target:    result.Target{Mode: result.TargetModePackage, Value: "./sample"},
+				Target: result.Target{
+					Mode:  result.TargetModePackage,
+					Value: "./sample",
+				},
 				StartedAt: "2026-07-12T01:02:03Z",
 				Command:   "gomut ./sample --html",
 				Summary: result.Summary{

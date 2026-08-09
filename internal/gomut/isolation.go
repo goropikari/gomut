@@ -109,7 +109,9 @@ func newCopyExcludeMatcher(extra []string) copyExcludeMatcher {
 		patterns = append(patterns, normalized)
 	}
 
-	return copyExcludeMatcher{patterns: patterns}
+	return copyExcludeMatcher{
+		patterns: patterns,
+	}
 }
 
 func normalizeCopyExcludePattern(pattern string) string {

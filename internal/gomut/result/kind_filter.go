@@ -70,7 +70,9 @@ func ParseMutationKindFilter(mode string, enable, disable []string) (MutationKin
 		return MutationKindFilter{}, err
 	}
 
-	return MutationKindFilter{allowed: selected}, nil
+	return MutationKindFilter{
+		allowed: selected,
+	}, nil
 }
 
 // Matches reports whether the given kind should be included in discovery output.

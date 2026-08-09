@@ -30,7 +30,9 @@ type Executor struct {
 }
 
 func NewExecutor(cfg ExecutorConfig) Executor {
-	return Executor{cfg: cfg}
+	return Executor{
+		cfg: cfg,
+	}
 }
 
 type candidateOutcome struct {

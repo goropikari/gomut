@@ -527,7 +527,10 @@ func ResolveTarget(targetArg string, diffRange string) (result.Target, error) {
 	}
 
 	if diffRange != "" {
-		return result.Target{Mode: result.TargetModeDiff, Value: diffRange}, nil
+		return result.Target{
+			Mode:  result.TargetModeDiff,
+			Value: diffRange,
+		}, nil
 	}
 
 	if targetArg == "" {
@@ -535,8 +538,14 @@ func ResolveTarget(targetArg string, diffRange string) (result.Target, error) {
 	}
 
 	if targetArg == "./..." {
-		return result.Target{Mode: result.TargetModePackage, Value: "./..."}, nil
+		return result.Target{
+			Mode:  result.TargetModePackage,
+			Value: "./...",
+		}, nil
 	}
 
-	return result.Target{Mode: result.TargetModePackage, Value: targetArg}, nil
+	return result.Target{
+		Mode:  result.TargetModePackage,
+		Value: targetArg,
+	}, nil
 }

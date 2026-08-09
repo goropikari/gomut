@@ -30,7 +30,9 @@ func ParseMutationResultFilter(values []string) (MutationResultFilter, error) {
 		}
 	}
 
-	return MutationResultFilter{allowed: allowed}, nil
+	return MutationResultFilter{
+		allowed: allowed,
+	}, nil
 }
 
 func parseMutationResultToken(value string) (MutationResult, bool) {

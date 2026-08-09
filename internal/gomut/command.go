@@ -23,7 +23,10 @@ type Command struct {
 }
 
 func NewCommand(stdout, stderr io.Writer) *Command {
-	return &Command{stdout: stdout, stderr: stderr}
+	return &Command{
+		stdout: stdout,
+		stderr: stderr,
+	}
 }
 
 func (c *Command) Run(ctx context.Context, args []string) error {

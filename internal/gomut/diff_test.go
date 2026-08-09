@@ -111,7 +111,10 @@ func TestDiscoverCandidatesWithDiffTarget(t *testing.T) {
 		require.NoError(t, err)
 
 		// Act
-		candidates, err := gomut.DiscoverCandidates(root, []string{"example.com/mut/sample"}, result.Target{Mode: result.TargetModeDiff, Value: "HEAD~1..HEAD"}, map[string]result.FileCoverage{})
+		candidates, err := gomut.DiscoverCandidates(root, []string{"example.com/mut/sample"}, result.Target{
+			Mode:  result.TargetModeDiff,
+			Value: "HEAD~1..HEAD",
+		}, map[string]result.FileCoverage{})
 
 		// Assert
 		require.NoError(t, err)

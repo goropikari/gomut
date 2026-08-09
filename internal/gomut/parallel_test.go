@@ -183,8 +183,17 @@ func TestRunnerRunCandidateLoopParallel(t *testing.T) {
 		maxFlight := new(int32)
 		runner := newParallelRunnerFixture(started, release, inFlight, maxFlight, &stdout, &stderr)
 		candidates := parallelCandidates()
-		cfg := gomut.RunConfig{Parallel: 2, ResultFilter: result.MutationResultFilter{}}
-		progress := gomut.NewProgressReporter(gomut.ProgressConfig{Mode: gomut.ProgressModeOff, Writer: &stderr, Interactive: false, CI: true, Total: len(candidates)})
+		cfg := gomut.RunConfig{
+			Parallel:     2,
+			ResultFilter: result.MutationResultFilter{},
+		}
+		progress := gomut.NewProgressReporter(gomut.ProgressConfig{
+			Mode:        gomut.ProgressModeOff,
+			Writer:      &stderr,
+			Interactive: false,
+			CI:          true,
+			Total:       len(candidates),
+		})
 		jsonl := &bytes.Buffer{}
 
 		var (
@@ -257,7 +266,10 @@ func TestExecutorRun(t *testing.T) {
 			Root:     root,
 			Timeout:  time.Second,
 			Parallel: 1,
-			Target:   result.Target{Mode: result.TargetModePackage, Value: "./sample"},
+			Target: result.Target{
+				Mode:  result.TargetModePackage,
+				Value: "./sample",
+			},
 			ExecuteMutation: func(ctx context.Context, root string, candidate result.Candidate, timeout time.Duration) (result.MutationResult, string, error) {
 				executedRoots = append(executedRoots, root)
 				return result.MutationResultKilled, "killed", nil
@@ -298,7 +310,10 @@ func TestExecutorRun(t *testing.T) {
 			Root:     root,
 			Timeout:  time.Second,
 			Parallel: 2,
-			Target:   result.Target{Mode: result.TargetModePackage, Value: "./sample"},
+			Target: result.Target{
+				Mode:  result.TargetModePackage,
+				Value: "./sample",
+			},
 			ExecuteMutation: func(ctx context.Context, root string, candidate result.Candidate, timeout time.Duration) (result.MutationResult, string, error) {
 				mu.Lock()
 

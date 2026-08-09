@@ -52,7 +52,10 @@ func discoverCandidates(root string, packages []string, target result.Target, co
 
 			if filter != nil {
 				if skipped, reason := filter.SkipFile(repoRel(root, file)); skipped {
-					notices = append(notices, ExclusionNotice{File: repoRel(root, file), Reason: reason})
+					notices = append(notices, ExclusionNotice{
+						File:   repoRel(root, file),
+						Reason: reason,
+					})
 					continue
 				}
 			}
@@ -122,7 +125,11 @@ func discoverFileCandidates(root, pkg, file string, target result.Target, covera
 
 			if filter != nil {
 				if skipped, reason := filter.SkipCandidate(candidate); skipped {
-					notices = append(notices, ExclusionNotice{File: candidate.File, Line: candidate.Line, Reason: reason})
+					notices = append(notices, ExclusionNotice{
+						File:   candidate.File,
+						Line:   candidate.Line,
+						Reason: reason,
+					})
 					return true
 				}
 			}
@@ -365,7 +372,10 @@ func parseCoverageBlock(spec string) (string, result.CoverageRange) {
 		return "", result.CoverageRange{}
 	}
 
-	return file, result.CoverageRange{StartLine: startLine, EndLine: endLine}
+	return file, result.CoverageRange{
+		StartLine: startLine,
+		EndLine:   endLine,
+	}
 }
 
 func appendCoverageBlock(fc result.FileCoverage, block result.CoverageRange, covered bool) result.FileCoverage {

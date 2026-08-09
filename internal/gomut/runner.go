@@ -20,7 +20,10 @@ type Runner struct {
 }
 
 func NewRunner(stdout, stderr io.Writer) *Runner {
-	return &Runner{stdout: stdout, stderr: stderr}
+	return &Runner{
+		stdout: stdout,
+		stderr: stderr,
+	}
 }
 
 func (r *Runner) Run(ctx context.Context, cfg RunConfig) (err error) {

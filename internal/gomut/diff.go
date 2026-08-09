@@ -141,7 +141,10 @@ func parseHunkHeader(line string) (diffHunk, error) {
 		end = start + span - 1
 	}
 
-	return diffHunk{Start: start, End: end}, nil
+	return diffHunk{
+		Start: start,
+		End:   end,
+	}, nil
 }
 
 func DiffLineAllowed(file string, line int) bool {
