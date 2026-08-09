@@ -1,0 +1,586 @@
+directories:
+  - path: .
+    level: development
+  - path: .agents
+    level: development
+  - path: .cache
+    level: development
+  - path: .cache/golangci-lint
+    level: development
+  - path: .cache/golangci-lint/00
+    level: development
+  - path: .cache/golangci-lint/01
+    level: development
+  - path: .cache/golangci-lint/02
+    level: development
+  - path: .cache/golangci-lint/03
+    level: development
+  - path: .cache/golangci-lint/04
+    level: development
+  - path: .cache/golangci-lint/05
+    level: development
+  - path: .cache/golangci-lint/06
+    level: development
+  - path: .cache/golangci-lint/07
+    level: development
+  - path: .cache/golangci-lint/08
+    level: development
+  - path: .cache/golangci-lint/09
+    level: development
+  - path: .cache/golangci-lint/0a
+    level: development
+  - path: .cache/golangci-lint/0b
+    level: development
+  - path: .cache/golangci-lint/0c
+    level: development
+  - path: .cache/golangci-lint/0d
+    level: development
+  - path: .cache/golangci-lint/0e
+    level: development
+  - path: .cache/golangci-lint/0f
+    level: development
+  - path: .cache/golangci-lint/10
+    level: development
+  - path: .cache/golangci-lint/11
+    level: development
+  - path: .cache/golangci-lint/12
+    level: development
+  - path: .cache/golangci-lint/13
+    level: development
+  - path: .cache/golangci-lint/14
+    level: development
+  - path: .cache/golangci-lint/15
+    level: development
+  - path: .cache/golangci-lint/16
+    level: development
+  - path: .cache/golangci-lint/17
+    level: development
+  - path: .cache/golangci-lint/18
+    level: development
+  - path: .cache/golangci-lint/19
+    level: development
+  - path: .cache/golangci-lint/1a
+    level: development
+  - path: .cache/golangci-lint/1b
+    level: development
+  - path: .cache/golangci-lint/1c
+    level: development
+  - path: .cache/golangci-lint/1d
+    level: development
+  - path: .cache/golangci-lint/1e
+    level: development
+  - path: .cache/golangci-lint/1f
+    level: development
+  - path: .cache/golangci-lint/20
+    level: development
+  - path: .cache/golangci-lint/21
+    level: development
+  - path: .cache/golangci-lint/22
+    level: development
+  - path: .cache/golangci-lint/23
+    level: development
+  - path: .cache/golangci-lint/24
+    level: development
+  - path: .cache/golangci-lint/25
+    level: development
+  - path: .cache/golangci-lint/26
+    level: development
+  - path: .cache/golangci-lint/27
+    level: development
+  - path: .cache/golangci-lint/28
+    level: development
+  - path: .cache/golangci-lint/29
+    level: development
+  - path: .cache/golangci-lint/2a
+    level: development
+  - path: .cache/golangci-lint/2b
+    level: development
+  - path: .cache/golangci-lint/2c
+    level: development
+  - path: .cache/golangci-lint/2d
+    level: development
+  - path: .cache/golangci-lint/2e
+    level: development
+  - path: .cache/golangci-lint/2f
+    level: development
+  - path: .cache/golangci-lint/30
+    level: development
+  - path: .cache/golangci-lint/31
+    level: development
+  - path: .cache/golangci-lint/32
+    level: development
+  - path: .cache/golangci-lint/33
+    level: development
+  - path: .cache/golangci-lint/34
+    level: development
+  - path: .cache/golangci-lint/35
+    level: development
+  - path: .cache/golangci-lint/36
+    level: development
+  - path: .cache/golangci-lint/37
+    level: development
+  - path: .cache/golangci-lint/38
+    level: development
+  - path: .cache/golangci-lint/39
+    level: development
+  - path: .cache/golangci-lint/3a
+    level: development
+  - path: .cache/golangci-lint/3b
+    level: development
+  - path: .cache/golangci-lint/3c
+    level: development
+  - path: .cache/golangci-lint/3d
+    level: development
+  - path: .cache/golangci-lint/3e
+    level: development
+  - path: .cache/golangci-lint/3f
+    level: development
+  - path: .cache/golangci-lint/40
+    level: development
+  - path: .cache/golangci-lint/41
+    level: development
+  - path: .cache/golangci-lint/42
+    level: development
+  - path: .cache/golangci-lint/43
+    level: development
+  - path: .cache/golangci-lint/44
+    level: development
+  - path: .cache/golangci-lint/45
+    level: development
+  - path: .cache/golangci-lint/46
+    level: development
+  - path: .cache/golangci-lint/47
+    level: development
+  - path: .cache/golangci-lint/48
+    level: development
+  - path: .cache/golangci-lint/49
+    level: development
+  - path: .cache/golangci-lint/4a
+    level: development
+  - path: .cache/golangci-lint/4b
+    level: development
+  - path: .cache/golangci-lint/4c
+    level: development
+  - path: .cache/golangci-lint/4d
+    level: development
+  - path: .cache/golangci-lint/4e
+    level: development
+  - path: .cache/golangci-lint/4f
+    level: development
+  - path: .cache/golangci-lint/50
+    level: development
+  - path: .cache/golangci-lint/51
+    level: development
+  - path: .cache/golangci-lint/52
+    level: development
+  - path: .cache/golangci-lint/53
+    level: development
+  - path: .cache/golangci-lint/54
+    level: development
+  - path: .cache/golangci-lint/55
+    level: development
+  - path: .cache/golangci-lint/56
+    level: development
+  - path: .cache/golangci-lint/57
+    level: development
+  - path: .cache/golangci-lint/58
+    level: development
+  - path: .cache/golangci-lint/59
+    level: development
+  - path: .cache/golangci-lint/5a
+    level: development
+  - path: .cache/golangci-lint/5b
+    level: development
+  - path: .cache/golangci-lint/5c
+    level: development
+  - path: .cache/golangci-lint/5d
+    level: development
+  - path: .cache/golangci-lint/5e
+    level: development
+  - path: .cache/golangci-lint/5f
+    level: development
+  - path: .cache/golangci-lint/60
+    level: development
+  - path: .cache/golangci-lint/61
+    level: development
+  - path: .cache/golangci-lint/62
+    level: development
+  - path: .cache/golangci-lint/63
+    level: development
+  - path: .cache/golangci-lint/64
+    level: development
+  - path: .cache/golangci-lint/65
+    level: development
+  - path: .cache/golangci-lint/66
+    level: development
+  - path: .cache/golangci-lint/67
+    level: development
+  - path: .cache/golangci-lint/68
+    level: development
+  - path: .cache/golangci-lint/69
+    level: development
+  - path: .cache/golangci-lint/6a
+    level: development
+  - path: .cache/golangci-lint/6b
+    level: development
+  - path: .cache/golangci-lint/6c
+    level: development
+  - path: .cache/golangci-lint/6d
+    level: development
+  - path: .cache/golangci-lint/6e
+    level: development
+  - path: .cache/golangci-lint/6f
+    level: development
+  - path: .cache/golangci-lint/70
+    level: development
+  - path: .cache/golangci-lint/71
+    level: development
+  - path: .cache/golangci-lint/72
+    level: development
+  - path: .cache/golangci-lint/73
+    level: development
+  - path: .cache/golangci-lint/74
+    level: development
+  - path: .cache/golangci-lint/75
+    level: development
+  - path: .cache/golangci-lint/76
+    level: development
+  - path: .cache/golangci-lint/77
+    level: development
+  - path: .cache/golangci-lint/78
+    level: development
+  - path: .cache/golangci-lint/79
+    level: development
+  - path: .cache/golangci-lint/7a
+    level: development
+  - path: .cache/golangci-lint/7b
+    level: development
+  - path: .cache/golangci-lint/7c
+    level: development
+  - path: .cache/golangci-lint/7d
+    level: development
+  - path: .cache/golangci-lint/7e
+    level: development
+  - path: .cache/golangci-lint/7f
+    level: development
+  - path: .cache/golangci-lint/80
+    level: development
+  - path: .cache/golangci-lint/81
+    level: development
+  - path: .cache/golangci-lint/82
+    level: development
+  - path: .cache/golangci-lint/83
+    level: development
+  - path: .cache/golangci-lint/84
+    level: development
+  - path: .cache/golangci-lint/85
+    level: development
+  - path: .cache/golangci-lint/86
+    level: development
+  - path: .cache/golangci-lint/87
+    level: development
+  - path: .cache/golangci-lint/88
+    level: development
+  - path: .cache/golangci-lint/89
+    level: development
+  - path: .cache/golangci-lint/8a
+    level: development
+  - path: .cache/golangci-lint/8b
+    level: development
+  - path: .cache/golangci-lint/8c
+    level: development
+  - path: .cache/golangci-lint/8d
+    level: development
+  - path: .cache/golangci-lint/8e
+    level: development
+  - path: .cache/golangci-lint/8f
+    level: development
+  - path: .cache/golangci-lint/90
+    level: development
+  - path: .cache/golangci-lint/91
+    level: development
+  - path: .cache/golangci-lint/92
+    level: development
+  - path: .cache/golangci-lint/93
+    level: development
+  - path: .cache/golangci-lint/94
+    level: development
+  - path: .cache/golangci-lint/95
+    level: development
+  - path: .cache/golangci-lint/96
+    level: development
+  - path: .cache/golangci-lint/97
+    level: development
+  - path: .cache/golangci-lint/98
+    level: development
+  - path: .cache/golangci-lint/99
+    level: development
+  - path: .cache/golangci-lint/9a
+    level: development
+  - path: .cache/golangci-lint/9b
+    level: development
+  - path: .cache/golangci-lint/9c
+    level: development
+  - path: .cache/golangci-lint/9d
+    level: development
+  - path: .cache/golangci-lint/9e
+    level: development
+  - path: .cache/golangci-lint/9f
+    level: development
+  - path: .cache/golangci-lint/a0
+    level: development
+  - path: .cache/golangci-lint/a1
+    level: development
+  - path: .cache/golangci-lint/a2
+    level: development
+  - path: .cache/golangci-lint/a3
+    level: development
+  - path: .cache/golangci-lint/a4
+    level: development
+  - path: .cache/golangci-lint/a5
+    level: development
+  - path: .cache/golangci-lint/a6
+    level: development
+  - path: .cache/golangci-lint/a7
+    level: development
+  - path: .cache/golangci-lint/a8
+    level: development
+  - path: .cache/golangci-lint/a9
+    level: development
+  - path: .cache/golangci-lint/aa
+    level: development
+  - path: .cache/golangci-lint/ab
+    level: development
+  - path: .cache/golangci-lint/ac
+    level: development
+  - path: .cache/golangci-lint/ad
+    level: development
+  - path: .cache/golangci-lint/ae
+    level: development
+  - path: .cache/golangci-lint/af
+    level: development
+  - path: .cache/golangci-lint/b0
+    level: development
+  - path: .cache/golangci-lint/b1
+    level: development
+  - path: .cache/golangci-lint/b2
+    level: development
+  - path: .cache/golangci-lint/b3
+    level: development
+  - path: .cache/golangci-lint/b4
+    level: development
+  - path: .cache/golangci-lint/b5
+    level: development
+  - path: .cache/golangci-lint/b6
+    level: development
+  - path: .cache/golangci-lint/b7
+    level: development
+  - path: .cache/golangci-lint/b8
+    level: development
+  - path: .cache/golangci-lint/b9
+    level: development
+  - path: .cache/golangci-lint/ba
+    level: development
+  - path: .cache/golangci-lint/bb
+    level: development
+  - path: .cache/golangci-lint/bc
+    level: development
+  - path: .cache/golangci-lint/bd
+    level: development
+  - path: .cache/golangci-lint/be
+    level: development
+  - path: .cache/golangci-lint/bf
+    level: development
+  - path: .cache/golangci-lint/c0
+    level: development
+  - path: .cache/golangci-lint/c1
+    level: development
+  - path: .cache/golangci-lint/c2
+    level: development
+  - path: .cache/golangci-lint/c3
+    level: development
+  - path: .cache/golangci-lint/c4
+    level: development
+  - path: .cache/golangci-lint/c5
+    level: development
+  - path: .cache/golangci-lint/c6
+    level: development
+  - path: .cache/golangci-lint/c7
+    level: development
+  - path: .cache/golangci-lint/c8
+    level: development
+  - path: .cache/golangci-lint/c9
+    level: development
+  - path: .cache/golangci-lint/ca
+    level: development
+  - path: .cache/golangci-lint/cb
+    level: development
+  - path: .cache/golangci-lint/cc
+    level: development
+  - path: .cache/golangci-lint/cd
+    level: development
+  - path: .cache/golangci-lint/ce
+    level: development
+  - path: .cache/golangci-lint/cf
+    level: development
+  - path: .cache/golangci-lint/d0
+    level: development
+  - path: .cache/golangci-lint/d1
+    level: development
+  - path: .cache/golangci-lint/d2
+    level: development
+  - path: .cache/golangci-lint/d3
+    level: development
+  - path: .cache/golangci-lint/d4
+    level: development
+  - path: .cache/golangci-lint/d5
+    level: development
+  - path: .cache/golangci-lint/d6
+    level: development
+  - path: .cache/golangci-lint/d7
+    level: development
+  - path: .cache/golangci-lint/d8
+    level: development
+  - path: .cache/golangci-lint/d9
+    level: development
+  - path: .cache/golangci-lint/da
+    level: development
+  - path: .cache/golangci-lint/db
+    level: development
+  - path: .cache/golangci-lint/dc
+    level: development
+  - path: .cache/golangci-lint/dd
+    level: development
+  - path: .cache/golangci-lint/de
+    level: development
+  - path: .cache/golangci-lint/df
+    level: development
+  - path: .cache/golangci-lint/e0
+    level: development
+  - path: .cache/golangci-lint/e1
+    level: development
+  - path: .cache/golangci-lint/e2
+    level: development
+  - path: .cache/golangci-lint/e3
+    level: development
+  - path: .cache/golangci-lint/e4
+    level: development
+  - path: .cache/golangci-lint/e5
+    level: development
+  - path: .cache/golangci-lint/e6
+    level: development
+  - path: .cache/golangci-lint/e7
+    level: development
+  - path: .cache/golangci-lint/e8
+    level: development
+  - path: .cache/golangci-lint/e9
+    level: development
+  - path: .cache/golangci-lint/ea
+    level: development
+  - path: .cache/golangci-lint/eb
+    level: development
+  - path: .cache/golangci-lint/ec
+    level: development
+  - path: .cache/golangci-lint/ed
+    level: development
+  - path: .cache/golangci-lint/ee
+    level: development
+  - path: .cache/golangci-lint/ef
+    level: development
+  - path: .cache/golangci-lint/f0
+    level: development
+  - path: .cache/golangci-lint/f1
+    level: development
+  - path: .cache/golangci-lint/f2
+    level: development
+  - path: .cache/golangci-lint/f3
+    level: development
+  - path: .cache/golangci-lint/f4
+    level: development
+  - path: .cache/golangci-lint/f5
+    level: development
+  - path: .cache/golangci-lint/f6
+    level: development
+  - path: .cache/golangci-lint/f7
+    level: development
+  - path: .cache/golangci-lint/f8
+    level: development
+  - path: .cache/golangci-lint/f9
+    level: development
+  - path: .cache/golangci-lint/fa
+    level: development
+  - path: .cache/golangci-lint/fb
+    level: development
+  - path: .cache/golangci-lint/fc
+    level: development
+  - path: .cache/golangci-lint/fd
+    level: development
+  - path: .cache/golangci-lint/fe
+    level: development
+  - path: .cache/golangci-lint/ff
+    level: development
+  - path: .claude
+    level: development
+  - path: .codex
+    level: development
+  - path: .codex/skills
+    level: development
+  - path: .codex/skills/graphify
+    level: development
+  - path: .codex/skills/graphify/references
+    level: development
+  - path: .devcontainer
+    level: development
+  - path: .github
+    level: development
+  - path: .github/workflows
+    level: development
+  - path: .implementation-orchestrator
+    level: development
+  - path: .quality
+    level: development
+  - path: cmd
+    level: production
+  - path: cmd/gomut
+    level: production
+  - path: docs
+    level: development
+  - path: graphify-out
+    level: development
+  - path: graphify-out/2026-08-09
+    level: development
+  - path: graphify-out/cache
+    level: development
+  - path: graphify-out/cache/ast
+    level: development
+  - path: graphify-out/cache/ast/v0.9.36
+    level: development
+  - path: graphify-out/cache/semantic
+    level: development
+  - path: graphify-out/cache/semantic/pa567fc138e3a
+    level: development
+  - path: internal
+    level: production
+  - path: internal/gomut
+    level: production
+  - path: internal/gomut/integration
+    level: production
+  - path: internal/gomut/report
+    level: production
+  - path: internal/gomut/result
+    level: production
+  - path: sample
+    level: production
+  - path: sample/alpha
+    level: production
+  - path: sample/beta
+    level: production
+exclude:
+  - .git
+  - .idea
+  - .vscode
+  - build
+  - dist
+  - node_modules
+  - tmp
+  - vendor

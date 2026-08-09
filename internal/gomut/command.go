@@ -43,7 +43,7 @@ func (c *Command) Run(ctx context.Context, args []string) error {
 	c.sarifEnabled = sarifEnabled
 
 	root := c.newRootCommand()
-	if !isDiffInvocation(normalizedArgs) && !containsHelpFlag(normalizedArgs) {
+	if !isDiffInvocation(normalizedArgs) && !isInitInvocation(normalizedArgs) && !containsHelpFlag(normalizedArgs) {
 		root.RemoveCommand(root.Commands()...)
 	}
 
@@ -56,6 +56,10 @@ func (c *Command) Run(ctx context.Context, args []string) error {
 
 func isDiffInvocation(args []string) bool {
 	return len(args) > 0 && args[0] == "diff"
+}
+
+func isInitInvocation(args []string) bool {
+	return len(args) > 0 && args[0] == "init"
 }
 
 func containsHelpFlag(args []string) bool {
@@ -94,6 +98,19 @@ func (c *Command) newRootCommand() *cobra.Command {
 	}
 	c.addRunFlags(diff)
 	root.AddCommand(diff)
+
+	initCommand := &cobra.Command{
+		Use:           "init",
+		Short:         "Create a starter config file",
+		Args:          cobra.NoArgs,
+		SilenceErrors: true,
+		SilenceUsage:  true,
+		RunE: func(cmd *cobra.Command, args []string) error {
+			return c.initConfig(cmd)
+		},
+	}
+	initCommand.Flags().Bool("force", false, "overwrite an existing config file")
+	root.AddCommand(initCommand)
 
 	return root
 }

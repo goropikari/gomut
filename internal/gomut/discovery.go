@@ -56,6 +56,7 @@ func discoverCandidates(root string, packages []string, target result.Target, co
 						File:   repoRel(root, file),
 						Reason: reason,
 					})
+
 					continue
 				}
 			}
@@ -130,6 +131,7 @@ func discoverFileCandidates(root, pkg, file string, target result.Target, covera
 						Line:   candidate.Line,
 						Reason: reason,
 					})
+
 					return true
 				}
 			}

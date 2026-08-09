@@ -6,6 +6,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/goropikari/gomut/internal/gomut"
+	"github.com/goropikari/gomut/internal/gomut/result"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -133,6 +135,63 @@ func TestCommandRunConfig(t *testing.T) {
 		assert.Empty(t, stdout)
 		assert.Empty(t, stderr)
 		assert.Contains(t, strings.ToLower(err.Error()), "config")
+	})
+}
+
+func TestCommandInitConfig(t *testing.T) {
+	t.Run("given no config file, it creates a loadable starter config", func(t *testing.T) {
+		// Arrange
+		root := createNoConfigFixture(t)
+
+		// Act
+		stdout, stderr, err := runCommandInDir(t, root, []string{"init"})
+
+		// Assert
+		require.NoError(t, err)
+		assert.Contains(t, stdout, "Created .gomut.yaml")
+		assert.Empty(t, stderr)
+
+		cfg, loadErr := gomut.LoadConfig(filepath.Join(root, ".gomut.yaml"))
+		require.NoError(t, loadErr)
+		require.NotNil(t, cfg.Target)
+		require.NotNil(t, cfg.Target.Mode)
+		require.NotNil(t, cfg.Target.Value)
+		assert.Equal(t, result.TargetModePackage, *cfg.Target.Mode)
+		assert.Equal(t, "./...", *cfg.Target.Value)
+	})
+
+	t.Run("given an existing config file, it preserves it unless forced", func(t *testing.T) {
+		// Arrange
+		root := createNoConfigFixture(t)
+		path := filepath.Join(root, ".gomut.yaml")
+		original := []byte("target:\n  mode: package\n  value: ./sample\n")
+		require.NoError(t, os.WriteFile(path, original, 0o600))
+
+		// Act
+		stdout, stderr, err := runCommandInDir(t, root, []string{"init"})
+
+		// Assert
+		require.Error(t, err)
+		assert.Empty(t, stdout)
+		assert.Empty(t, stderr)
+		assert.Contains(t, err.Error(), "--force")
+		assert.Equal(t, string(original), mustReadFile(t, path))
+	})
+
+	t.Run("given an existing config file and force, it replaces it", func(t *testing.T) {
+		// Arrange
+		root := createNoConfigFixture(t)
+		path := filepath.Join(root, ".gomut.yaml")
+		require.NoError(t, os.WriteFile(path, []byte("target: {}\n"), 0o600))
+
+		// Act
+		stdout, stderr, err := runCommandInDir(t, root, []string{"init", "--force"})
+
+		// Assert
+		require.NoError(t, err)
+		assert.Contains(t, stdout, "Created .gomut.yaml")
+		assert.Empty(t, stderr)
+		assert.Contains(t, string(mustReadFile(t, path)), "value: ./...")
 	})
 }
 

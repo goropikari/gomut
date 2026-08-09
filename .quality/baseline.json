@@ -85,10 +85,40 @@
       "when": "Every change"
     },
     {
-      "id": "cli-jsonl-smoke",
+      "id": "gomut-cli-smoke",
       "command": "go run ./cmd/gomut ./sample --jsonl --progress=off",
       "required": true,
       "when": "Changes affecting CLI, mutation execution, or JSONL output"
+    },
+    {
+      "id": "goaaa-diff",
+      "command": "goaaa diff",
+      "required": true,
+      "when": "Every Go change; requires goaaa"
+    },
+    {
+      "id": "gostructfmt",
+      "command": "gostructfmt --diff -w",
+      "required": true,
+      "when": "Every Go change; formats populated struct literals overlapping the working-tree diff"
+    },
+    {
+      "id": "goreadable-diff",
+      "command": "goreadable --diff HEAD",
+      "required": true,
+      "when": "Every Go change; requires goreadable"
+    },
+    {
+      "id": "gormalias",
+      "command": "gormalias ./...",
+      "required": true,
+      "when": "Every Go change; dry-run alias inspection"
+    },
+    {
+      "id": "code-strength",
+      "command": "code-strength level --root . .",
+      "required": true,
+      "when": "Every change; verifies the repository requirement level"
     }
   ],
   "must_quality": [

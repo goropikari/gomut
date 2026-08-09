@@ -150,6 +150,14 @@ CLI flags override config file values.
 
 `gomut` loads `.gomut.yaml` from the current directory by default. If it is not present, `~/.gomut/config.yaml` is used. You can also point to a different file with `--config`.
 
+Create a starter `.gomut.yaml` automatically:
+
+```bash
+gomut init
+```
+
+The generated config targets all packages with `./...`. If `.gomut.yaml` already exists, use `--force` to overwrite it.
+
 ```yaml
 target:
   mode: package

@@ -1,59 +1,61 @@
-# Graph Report - . (2026-08-09)
+# Graph Report - gomut (2026-08-09)
 
 ## Corpus Check
 
-- Corpus is ~40,470 words - fits in a single context window. You may not need a graph.
+- 64 files · ~30,953 words
+- Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
 
-- 773 nodes · 1516 edges · 44 communities (42 shown, 2 thin omitted)
+- 774 nodes · 1521 edges · 40 communities (38 shown, 2 thin omitted)
 - Extraction: 91% EXTRACTED · 9% INFERRED · 0% AMBIGUOUS · INFERRED: 133 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
+## Graph Freshness
+
+- Built from commit: `51283890`
+- Run `git rev-parse HEAD` and compare to check if the graph is stale.
+- Run `graphify update .` after code changes (no API cost).
+
 ## Community Hubs (Navigation)
 
-- Sample Mutations
-- Go AST Model
-- CLI Runtime
-- Mutation Schema
-- Mutation Execution
-- Candidate Reporting
-- Configuration Defaults
-- Command Tests
-- Mutation Results
-- Workspace Isolation
-- Mutation Discovery
-- Exclusion Filtering
-- Mutation Kinds
-- Package Discovery
-- Progress Reporting
-- Project Documentation
-- HTML Reporting
-- Git Diff Targeting
-- SARIF Reporting
-- JSON Schema Types
-- Config Schema Enums
-- Graphify Concepts
-- Schema Output Fields
-- SARIF Fixtures
-- Schema Properties
-- Schema References
-- JSONL Record Schema
-- Mutation Record Contract
-- Config Schema
-- Target Schema
-- Target Values
-- Alpha Sample
-- Beta Sample
-- Isolation Schema
-- Progress Schema
-- JSONL Schema
-- Report Schema
-- Exclude Schema
-- Reference Schema
-- Utility Tests
-- Transcription Reference
-- Go Module
+- sample.go
+- Candidate
+- command.go
+- enum
+- Record
+- RunConfig
+- config.go
+- runCommandInDir
+- properties
+- isolation.go
+- MutationKind
+- ExclusionFilter
+- enum
+- discovery.go
+- ProgressReporter
+- Go Mutation Testing
+- html_report.go
+- diff.go
+- sarif_report.go
+- Implementation Plan
+- required
+- .initConfig
+- properties
+- sarif_output_test.go
+- baseline
+- properties
+- gomut-config.schema.json
+- enum
+- target
+- TestIsAdult
+- TestCanPublish
+- isolation
+- enum
+- exclude
+- type
+- TestGoCommandEnv
+- github.com/goropikari/gomut
 
 ## God Nodes (most connected - your core abstractions)
 
@@ -87,207 +89,181 @@
 
 ## Hyperedges (group relationships)
 
-- **Graphify Extraction and Update Pipeline** — codex_skills_graphify_ast_extraction, codex_skills_graphify_semantic_extraction, codex_skills_graphify_incremental_update, codex_skills_graphify_graphify_knowledge_graph [EXTRACTED 1.00]
 - **Gomut Quality Workflow** — gomut_testing_practices, gomut_quality_contract, gomut_ci_pipeline, github_pull_request_template_document [INFERRED 0.85]
 
-## Communities (44 total, 2 thin omitted)
+## Communities (40 total, 2 thin omitted)
 
-### Community 0 - "Sample Mutations"
+### Community 0 - "sample.go"
 
 Cohesion: 0.06
 Nodes (60): AddBonus(), AdvanceCount(), AlwaysDisabled(), AlwaysEnabled(), ApprovalLabel(), CanPublish(), ClampScore(), ClearFlagBits() (+52 more)
 
-### Community 1 - "Go AST Model"
+### Community 1 - "Candidate"
 
-Cohesion: 0.18
-Nodes (50): AssignStmt, BasicLit, BinaryExpr, BranchStmt, Expr, ExclusionNotice, Ident, IncDecStmt (+42 more)
+Cohesion: 0.19
+Nodes (48): AssignStmt, BasicLit, BinaryExpr, BranchStmt, Expr, Ident, IncDecStmt, DiscoverCandidates() (+40 more)
 
-### Community 2 - "CLI Runtime"
+### Community 2 - "command.go"
 
 Cohesion: 0.08
-Nodes (33): Buffer, Context, main(), run(), normalizedTestArgs, consumeFlagValue(), consumeOptionalStringFlag(), containsHelpFlag() (+25 more)
+Nodes (34): Buffer, Context, main(), run(), normalizedTestArgs, consumeFlagValue(), consumeOptionalStringFlag(), containsHelpFlag() (+26 more)
 
-### Community 3 - "Mutation Schema"
+### Community 3 - "enum"
 
 Cohesion: 0.05
 Nodes (41): $defs, mutationKind, mutationKindOrArray, mutationKindOrEmpty, mutationResult, mutationResultOrEmpty, arithmetic_operator, assignment_arithmetic (+33 more)
 
-### Community 4 - "Mutation Execution"
+### Community 4 - "Record"
 
 Cohesion: 0.14
-Nodes (25): candidateOutcome, ExecuteMutationFunc, Executor, ExecutorConfig, PrepareMutationRootFunc, buildRecord(), Context, Duration (+17 more)
+Nodes (24): candidateOutcome, ExecuteMutationFunc, Executor, ExecutorConfig, PrepareMutationRootFunc, buildRecord(), Context, Duration (+16 more)
 
-### Community 5 - "Candidate Reporting"
+### Community 5 - "RunConfig"
+
+Cohesion: 0.11
+Nodes (25): candidateOutputs, ExclusionNotice, RunConfig, ApplyMutation(), resolveSourcePath(), DiscoverCandidatesWithExclusions(), buildCandidateOutputs(), chainCleanup() (+17 more)
+
+### Community 6 - "config.go"
 
 Cohesion: 0.12
-Nodes (23): candidateOutputs, RunConfig, ApplyMutation(), resolveSourcePath(), Duration, buildCandidateOutputs(), chainCleanup(), File (+15 more)
+Nodes (21): BaselineConfig, Config, ConfigTarget, IsolationConfig, KindConfig, testRunInputs, yamlStringList, applyConfigTargetMode() (+13 more)
 
-### Community 6 - "Configuration Defaults"
-
-Cohesion: 0.13
-Nodes (20): BaselineConfig, Config, ConfigTarget, IsolationConfig, KindConfig, testRunInputs, yamlStringList, applyConfigTargetMode() (+12 more)
-
-### Community 7 - "Command Tests"
+### Community 7 - "runCommandInDir"
 
 Cohesion: 0.13
-Nodes (27): T, TestCommandRunProgressDisplay(), createConfigFixture(), createNoConfigFixture(), T, mustReadFile(), TestCommandRunConfig(), writeConfigFixturePackage() (+19 more)
+Nodes (28): T, TestCommandRunProgressDisplay(), createConfigFixture(), createNoConfigFixture(), T, mustReadFile(), TestCommandInitConfig(), TestCommandRunConfig() (+20 more)
 
-### Community 8 - "Mutation Results"
+### Community 8 - "properties"
 
 Cohesion: 0.07
 Nodes (32): killed, lived, not_covered, not_viable, timed_out, minimum, type, minimum (+24 more)
 
-### Community 9 - "Workspace Isolation"
+### Community 9 - "isolation.go"
 
 Cohesion: 0.17
 Nodes (24): DirEntry, copyExcludeMatcher, copyDirectory(), copyExcludeNamePatternMatches(), copyExcludePathPatternMatches(), copyExcludePatternMatches(), copyExcludeTreePatternMatches(), copyFile() (+16 more)
 
-### Community 10 - "Mutation Discovery"
+### Community 10 - "MutationKind"
 
 Cohesion: 0.14
 Nodes (23): assignMutationSpec, basicLitMutationSpec, binaryMutationSpec, unaryMutationSpec, collectMutationKinds(), findCandidateByKindAndOriginal(), T, TestDiscoverCandidates() (+15 more)
 
-### Community 11 - "Exclusion Filtering"
+### Community 11 - "ExclusionFilter"
 
 Cohesion: 0.14
 Nodes (20): CommentGroup, CommentMap, ExclusionFilter, parsedExclusionFile, candidateNodesAtLine(), commentGroupsContainIgnore(), containsGlob(), directoryBaseMatches() (+12 more)
 
-### Community 12 - "Mutation Kinds"
+### Community 12 - "enum"
 
-Cohesion: 0.08
-Nodes (24): arithmetic_operator, assignment_arithmetic, assignment_bitwise, assignment_shift, bitwise_operator, boolean_literal, comparison_operator, control_flow (+16 more)
+Cohesion: 0.05
+Nodes (38): type, arithmetic_operator, assignment_arithmetic, assignment_bitwise, assignment_shift, bitwise_operator, boolean_literal, comparison_operator (+30 more)
 
-### Community 13 - "Package Discovery"
+### Community 13 - "discovery.go"
 
 Cohesion: 0.17
-Nodes (21): FileMode, appendCoverageBlock(), baselineCoverProfileHash(), baselineCoverProfilePath(), coveragePath(), Context, listPackages(), modulePath() (+13 more)
+Nodes (20): FileMode, appendCoverageBlock(), baselineCoverProfileHash(), baselineCoverProfilePath(), coveragePath(), Context, listPackages(), modulePath() (+12 more)
 
-### Community 14 - "Progress Reporting"
+### Community 14 - "ProgressReporter"
 
 Cohesion: 0.11
 Nodes (13): noopProgressReporter, ProgressConfig, ProgressMode, ProgressReporter, parseProgressMode(), estimateRemaining(), formatProgressLine(), Duration (+5 more)
 
-### Community 15 - "Project Documentation"
+### Community 15 - "Go Mutation Testing"
 
 Cohesion: 0.11
 Nodes (20): Repository Agent Guidance, Gomut Architecture, Mutation Testing Tool Survey, Testing Guidelines, Pull Request Template, Continuous Integration Workflow, Golangci Lint Configuration, Gomut Architecture Layers (+12 more)
 
-### Community 16 - "HTML Reporting"
+### Community 16 - "html_report.go"
 
-Cohesion: 0.20
-Nodes (17): buildHTMLReportView(), buildMutationCodeViews(), formatMutationScore(), Writer, lineBounds(), loadSource(), mutateLine(), normalizeSourceLines() (+9 more)
+Cohesion: 0.19
+Nodes (18): buildHTMLReportView(), buildMutationCodeViews(), formatMutationScore(), Writer, lineBounds(), loadSource(), mutateLine(), normalizeSourceLines() (+10 more)
 
-### Community 17 - "Git Diff Targeting"
+### Community 17 - "diff.go"
 
 Cohesion: 0.28
 Nodes (16): diffHunk, TestParseDiffPatch(), DiffFiles(), DiffLineAllowed(), gitRefExists(), Context, NormalizeDiffRange(), ParseDiffPatch() (+8 more)
 
-### Community 18 - "SARIF Reporting"
+### Community 18 - "sarif_report.go"
 
 Cohesion: 0.22
 Nodes (17): buildSARIFLog(), buildSARIFMessage(), Writer, mutationKindDescription(), sarifLevelForResult(), WriteSARIF(), sarifArtifactLocation, sarifLocation (+9 more)
 
-### Community 19 - "JSON Schema Types"
+### Community 19 - "Implementation Plan"
 
-Cohesion: 0.14
-Nodes (14): type, type, minimum, type, type, properties, type, file (+6 more)
+Cohesion: 0.20
+Nodes (9): Acceptance and validation, Change size and staging, Change summary, Completion evidence, Decision gates, Implementation Plan, Implementation steps, Risk and decision analysis (+1 more)
 
-### Community 20 - "Config Schema Enums"
+### Community 20 - "required"
 
-Cohesion: 0.14
-Nodes (14): diff, package, enum, type, mode, target, value, additionalProperties (+6 more)
+Cohesion: 0.05
+Nodes (41): additionalProperties, type, $id, diff, package, enum, type, additionalProperties (+33 more)
 
-### Community 21 - "Graphify Concepts"
-
-Cohesion: 0.17
-Nodes (13): AST Extraction, Persistent Knowledge Graph, Incremental Graph Update, Graph Query Traversal, Graphify Add and Watch Reference, Graphify Export Reference, Graphify Extraction Specification, Graphify GitHub and Merge Reference (+5 more)
-
-### Community 22 - "Schema Output Fields"
+### Community 22 - "properties"
 
 Cohesion: 0.17
 Nodes (12): type, type, minimum, type, properties, html, jsonl, parallel (+4 more)
 
-### Community 23 - "SARIF Fixtures"
+### Community 23 - "sarif_output_test.go"
 
 Cohesion: 0.33
 Nodes (11): sarifArtifactLocationFixture, sarifLocationFixture, sarifLogFixture, sarifPhysicalLocationFixture, sarifRegionFixture, sarifResultFixture, sarifRunFixture, createSarifFixture() (+3 more)
 
-### Community 24 - "Schema Properties"
+### Community 24 - "baseline"
 
 Cohesion: 0.25
 Nodes (8): additionalProperties, properties, type, type, type, baseline, input, output
 
-### Community 25 - "Schema References"
+### Community 25 - "properties"
 
 Cohesion: 0.25
 Nodes (8): $ref, $ref, additionalProperties, properties, type, disable, enable, kind
 
-### Community 26 - "JSONL Record Schema"
-
-Cohesion: 0.25
-Nodes (8): type, additionalProperties, type, properties, command, mutation, started_at, oneOf
-
-### Community 27 - "Mutation Record Contract"
-
-Cohesion: 0.25
-Nodes (8): required, file, kind, line, message, original, replacement, result
-
-### Community 28 - "Config Schema"
+### Community 28 - "gomut-config.schema.json"
 
 Cohesion: 0.29
 Nodes (6): additionalProperties, description, $id, $schema, title, type
 
-### Community 29 - "Target Schema"
+### Community 29 - "enum"
 
 Cohesion: 0.29
 Nodes (7): diff, package, enum, type, mode, all, standard
 
-### Community 30 - "Target Values"
+### Community 30 - "target"
 
 Cohesion: 0.29
 Nodes (7): target, value, additionalProperties, allOf, properties, type, type
 
-### Community 31 - "Alpha Sample"
+### Community 31 - "TestIsAdult"
 
 Cohesion: 0.33
 Nodes (4): IsAdult(), T, TestDouble(), TestIsAdult()
 
-### Community 32 - "Beta Sample"
+### Community 32 - "TestCanPublish"
 
 Cohesion: 0.38
 Nodes (5): CanPublish(), ClampScore(), T, TestCanPublish(), TestClampScore()
 
-### Community 33 - "Isolation Schema"
+### Community 33 - "isolation"
 
 Cohesion: 0.33
 Nodes (6): oneOf, additionalProperties, properties, type, copy_exclude, isolation
 
-### Community 34 - "Progress Schema"
+### Community 34 - "enum"
 
 Cohesion: 0.33
 Nodes (6): enum, type, progress, auto, off, on
 
-### Community 35 - "JSONL Schema"
-
-Cohesion: 0.33
-Nodes (5): additionalProperties, $id, $schema, title, type
-
-### Community 36 - "Report Schema"
-
-Cohesion: 0.33
-Nodes (6): required, command, mutation, started_at, summary, target
-
-### Community 37 - "Exclude Schema"
+### Community 37 - "exclude"
 
 Cohesion: 0.50
 Nodes (4): items, type, type, exclude
 
-### Community 38 - "Reference Schema"
+### Community 38 - "type"
 
 Cohesion: 0.50
 Nodes (4): $ref, type, items, type
 
-### Community 39 - "Utility Tests"
+### Community 39 - "TestGoCommandEnv"
 
 Cohesion: 0.67
 Nodes (3): envValue(), T, TestGoCommandEnv()
@@ -302,17 +278,17 @@ Nodes (3): envValue(), T, TestGoCommandEnv()
 
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Candidate` connect `Go AST Model` to `CLI Runtime`, `Mutation Execution`, `Candidate Reporting`, `Mutation Discovery`, `Exclusion Filtering`?**
-  _High betweenness centrality (0.077) - this node is a cross-community bridge._
-- **Why does `Target` connect `Go AST Model` to `CLI Runtime`, `Mutation Execution`, `Candidate Reporting`, `Configuration Defaults`, `Package Discovery`, `HTML Reporting`?**
-  _High betweenness centrality (0.061) - this node is a cross-community bridge._
-- **Why does `Record` connect `Mutation Execution` to `Go AST Model`, `Candidate Reporting`, `Command Tests`?**
-  _High betweenness centrality (0.061) - this node is a cross-community bridge._
+- **Why does `Candidate` connect `Candidate` to `command.go`, `Record`, `RunConfig`, `MutationKind`, `ExclusionFilter`?**
+  _High betweenness centrality (0.076) - this node is a cross-community bridge._
+- **Why does `Target` connect `Candidate` to `command.go`, `Record`, `RunConfig`, `config.go`, `discovery.go`, `html_report.go`?**
+  _High betweenness centrality (0.059) - this node is a cross-community bridge._
+- **Why does `Record` connect `Record` to `html_report.go`, `Candidate`, `RunConfig`, `runCommandInDir`?**
+  _High betweenness centrality (0.053) - this node is a cross-community bridge._
 - **What connects `$schema`, `$id`, `title` to the rest of the system?**
   _169 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `Sample Mutations` be split into smaller, more focused modules?**
+- **Should `sample.go` be split into smaller, more focused modules?**
   _Cohesion score 0.06041986687147977 - nodes in this community are weakly interconnected._
-- **Should `CLI Runtime` be split into smaller, more focused modules?**
-  _Cohesion score 0.08130081300813008 - nodes in this community are weakly interconnected._
-- **Should `Mutation Schema` be split into smaller, more focused modules?**
+- **Should `command.go` be split into smaller, more focused modules?**
+  _Cohesion score 0.07973421926910298 - nodes in this community are weakly interconnected._
+- **Should `enum` be split into smaller, more focused modules?**
   _Cohesion score 0.04878048780487805 - nodes in this community are weakly interconnected._
