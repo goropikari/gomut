@@ -76,6 +76,34 @@ func TestCommandRunPackagePattern(t *testing.T) {
 		assert.True(t, betaOK, "expected beta package mutations to be included")
 	})
 
+	t.Run("given one-per-line, it selects one candidate for the same line number in each file", func(t *testing.T) {
+		// Arrange
+		root := createPackagePatternFixture(t, false)
+		wantFiles := []string{"sample/alpha/alpha.go", "sample/beta/beta.go"}
+		allowedKinds := []result.MutationKind{result.MutationKindComparisonOperator, result.MutationKindIntegerLiteral}
+
+		// Act
+		stdout, stderr, err := runCommandInDir(t, root, []string{
+			"./sample/...", "--one-per-line", "--enable=integer_literal", "--jsonl", "--progress=off",
+		})
+
+		// Assert
+		require.NoError(t, err)
+		records := decodeJSONLRecords(t, stdout)
+		require.Len(t, records, 2)
+		assert.Contains(t, stderr, "  total: 2\n")
+
+		var files []string
+
+		for _, record := range records {
+			files = append(files, record.Mutation.File)
+			assert.Equal(t, 4, record.Mutation.Line)
+			assert.Contains(t, allowedKinds, record.Mutation.Kind)
+		}
+
+		assert.ElementsMatch(t, wantFiles, files)
+	})
+
 	t.Run("given an invalid package pattern, it fails with a useful error", func(t *testing.T) {
 		// Arrange
 		root := createPackagePatternFixture(t, false)

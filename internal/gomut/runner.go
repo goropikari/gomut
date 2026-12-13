@@ -54,6 +54,10 @@ func (r *Runner) Run(ctx context.Context, cfg RunConfig) (err error) {
 
 	r.reportExclusionNotices(notices, cfg.Verbose)
 
+	if cfg.OnePerLine {
+		candidates = selectOneCandidatePerLine(candidates)
+	}
+
 	return r.runCandidates(ctx, root, cfg, candidates)
 }
 

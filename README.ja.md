@@ -82,6 +82,15 @@ gomut diff main
 - `--parallel 1` を指定すると順次実行と同じ振る舞いになります。
 - 各 worker は独立した一時コピーを使い、結果をまとめてから出力するため、JSONL は壊れません。
 
+### 1行につき1ミュータント
+
+`--one-per-line` を指定すると、カバレッジ・mutation 種別・除外ルールで絞り込んだ候補から、ファイルごとに各行で1件をランダムに選びます。既定では、条件を満たすすべての候補を実行します。
+
+```bash
+gomut ./sample --one-per-line
+gomut diff HEAD~1..HEAD --one-per-line
+```
+
 ### JSON Lines 出力
 
 ```bash

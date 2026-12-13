@@ -6,6 +6,7 @@ import (
 	"go/ast"
 	"go/parser"
 	"go/token"
+	"math/rand/v2"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -84,6 +85,26 @@ func discoverCandidates(root string, packages []string, target result.Target, co
 	})
 
 	return candidates, notices, nil
+}
+
+// selectOneCandidatePerLine samples candidates already sorted by file and line.
+func selectOneCandidatePerLine(candidates []result.Candidate) []result.Candidate {
+	var selected []result.Candidate
+
+	for len(candidates) > 0 {
+		first := candidates[0]
+		end := 1
+
+		for end < len(candidates) && candidates[end].File == first.File && candidates[end].Line == first.Line {
+			end++
+		}
+
+		index := rand.IntN(end) //nolint:gosec // The index only selects a mutation candidate.
+		selected = append(selected, candidates[index])
+		candidates = candidates[end:]
+	}
+
+	return selected
 }
 
 func discoverFileCandidates(root, pkg, file string, target result.Target, coverage map[string]result.FileCoverage, filter *ExclusionFilter, kindFilter result.MutationKindFilter) ([]result.Candidate, []ExclusionNotice, error) {

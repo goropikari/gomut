@@ -82,6 +82,15 @@ gomut diff main
 - Set `--parallel 1` to keep sequential behavior.
 - Workers use isolated temporary copies, and results are collected before output is written, so JSONL stays valid.
 
+### One mutation per line
+
+Pass `--one-per-line` to randomly select one mutation candidate per source line in each file, after applying coverage, mutation kind, and exclusion filters. By default, all eligible candidates run.
+
+```bash
+gomut ./sample --one-per-line
+gomut diff HEAD~1..HEAD --one-per-line
+```
+
 ### JSON Lines output
 
 ```bash

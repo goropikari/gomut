@@ -98,6 +98,7 @@ type RunConfig struct {
 	Exclude              []string
 	IsolationCopyExclude []string
 	KindFilter           result.MutationKindFilter
+	OnePerLine           bool
 	OutputPath           string
 	JSONLEnabled         bool
 	HTMLPath             string
@@ -127,6 +128,7 @@ type testRunInputs struct {
 	kindEnableChanged  bool
 	kindDisable        []string
 	kindDisableChanged bool
+	onePerLine         bool
 	jsonlOutput        string
 	jsonlEnabled       bool
 	htmlOutput         string
@@ -228,22 +230,23 @@ func (c *Command) buildTestRunConfig(cmd *cobra.Command, args ...string) (RunCon
 	}
 
 	return RunConfig{
-		Target:               target,
-		Timeout:              inputs.timeout,
-		Parallel:             inputs.parallel,
-		Exclude:              append([]string(nil), inputs.exclude...),
-		IsolationCopyExclude: isolationCopyExclude(inputs.config),
-		KindFilter:           kindFilter,
-		OutputPath:           inputs.jsonlOutput,
-		JSONLEnabled:         inputs.jsonlEnabled,
-		HTMLPath:             inputs.htmlOutput,
-		HTMLEnabled:          inputs.htmlEnabled,
-		SARIFPath:            inputs.sarifOutput,
-		SARIFEnabled:         inputs.sarifEnabled,
-		ProgressMode:         progressMode,
-		ResultFilter:         resultFilter,
-		Verbose:              inputs.verbose,
-	}, nil
+	Target:               target,
+	Timeout:              inputs.timeout,
+	Parallel:             inputs.parallel,
+	Exclude:              append([]string(nil), inputs.exclude...),
+	IsolationCopyExclude: isolationCopyExclude(inputs.config),
+	KindFilter:           kindFilter,
+	OnePerLine:           inputs.onePerLine,
+	OutputPath:           inputs.jsonlOutput,
+	JSONLEnabled:         inputs.jsonlEnabled,
+	HTMLPath:             inputs.htmlOutput,
+	HTMLEnabled:          inputs.htmlEnabled,
+	SARIFPath:            inputs.sarifOutput,
+	SARIFEnabled:         inputs.sarifEnabled,
+	ProgressMode:         progressMode,
+	ResultFilter:         resultFilter,
+	Verbose:              inputs.verbose,
+}, nil
 }
 
 func (c *Command) loadTestRunInputs(cmd *cobra.Command, args []string) (testRunInputs, error) {
@@ -266,6 +269,7 @@ func (c *Command) loadTestRunInputs(cmd *cobra.Command, args []string) (testRunI
 	kindMode, _ := cmd.Flags().GetString("mode")
 	kindEnable, _ := cmd.Flags().GetStringSlice("enable")
 	kindDisable, _ := cmd.Flags().GetStringSlice("disable")
+	onePerLine, _ := cmd.Flags().GetBool("one-per-line")
 
 	targetArg := ""
 
@@ -279,34 +283,35 @@ func (c *Command) loadTestRunInputs(cmd *cobra.Command, args []string) (testRunI
 	}
 
 	return testRunInputs{
-		targetArg:          targetArg,
-		diffRange:          diffRange,
-		resultTypes:        append([]string(nil), resultTypes...),
-		timeout:            timeout,
-		parallel:           parallel,
-		parallelChanged:    cmd.Flags().Changed("parallel"),
-		progressMode:       progressMode,
-		progressChanged:    cmd.Flags().Changed("progress"),
-		verbose:            verbose,
-		exclude:            append([]string(nil), exclude...),
-		excludeChanged:     cmd.Flags().Changed("exclude"),
-		kindMode:           kindMode,
-		kindModeChanged:    cmd.Flags().Changed("mode"),
-		kindEnable:         append([]string(nil), kindEnable...),
-		kindEnableChanged:  cmd.Flags().Changed("enable"),
-		kindDisable:        append([]string(nil), kindDisable...),
-		kindDisableChanged: cmd.Flags().Changed("disable"),
-		jsonlOutput:        c.jsonlOutput,
-		jsonlEnabled:       c.jsonlEnabled,
-		htmlOutput:         c.htmlOutput,
-		htmlEnabled:        c.htmlEnabled,
-		sarifOutput:        c.sarifOutput,
-		sarifEnabled:       c.sarifEnabled,
-		targetChanged:      cmd.Name() == "diff" || len(args) > 0,
-		typeChanged:        cmd.Flags().Changed("type"),
-		timeoutChanged:     cmd.Flags().Changed("timeout"),
-		config:             config,
-	}, nil
+	targetArg:          targetArg,
+	diffRange:          diffRange,
+	resultTypes:        append([]string(nil), resultTypes...),
+	timeout:            timeout,
+	parallel:           parallel,
+	parallelChanged:    cmd.Flags().Changed("parallel"),
+	progressMode:       progressMode,
+	progressChanged:    cmd.Flags().Changed("progress"),
+	verbose:            verbose,
+	exclude:            append([]string(nil), exclude...),
+	excludeChanged:     cmd.Flags().Changed("exclude"),
+	kindMode:           kindMode,
+	kindModeChanged:    cmd.Flags().Changed("mode"),
+	kindEnable:         append([]string(nil), kindEnable...),
+	kindEnableChanged:  cmd.Flags().Changed("enable"),
+	kindDisable:        append([]string(nil), kindDisable...),
+	kindDisableChanged: cmd.Flags().Changed("disable"),
+	onePerLine:         onePerLine,
+	jsonlOutput:        c.jsonlOutput,
+	jsonlEnabled:       c.jsonlEnabled,
+	htmlOutput:         c.htmlOutput,
+	htmlEnabled:        c.htmlEnabled,
+	sarifOutput:        c.sarifOutput,
+	sarifEnabled:       c.sarifEnabled,
+	targetChanged:      cmd.Name() == "diff" || len(args) > 0,
+	typeChanged:        cmd.Flags().Changed("type"),
+	timeoutChanged:     cmd.Flags().Changed("timeout"),
+	config:             config,
+}, nil
 }
 
 func (c *Command) applyTestConfigDefaults(inputs *testRunInputs) error {
