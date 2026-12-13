@@ -371,11 +371,11 @@ func parseCoverageBlock(spec string) (string, result.CoverageRange) {
 	}
 
 	return file, result.CoverageRange{
-	StartLine: startLine,
-	StartCol:  startCol,
-	EndLine:   endLine,
-	EndCol:    endCol,
-}
+		StartLine: startLine,
+		StartCol:  startCol,
+		EndLine:   endLine,
+		EndCol:    endCol,
+	}
 }
 
 func positionCovered(coverage result.FileCoverage, pos token.Position) bool {

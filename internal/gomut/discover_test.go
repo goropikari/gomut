@@ -156,9 +156,9 @@ func AlwaysDisabled() bool {
 
 		// Act
 		candidates, err := gomut.DiscoverCandidates(root, []string{"./sample"}, result.Target{
-	Mode:  result.TargetModePackage,
-	Value: "./sample",
-}, nil)
+			Mode:  result.TargetModePackage,
+			Value: "./sample",
+		}, nil)
 
 		// Assert
 		require.NoError(t, err)
@@ -232,9 +232,9 @@ func Greeting() string {
 
 		// Act
 		candidates, err := gomut.DiscoverCandidates(root, []string{"./sample"}, result.Target{
-	Mode:  result.TargetModePackage,
-	Value: "./sample",
-}, nil)
+			Mode:  result.TargetModePackage,
+			Value: "./sample",
+		}, nil)
 
 		// Assert
 		require.NoError(t, err)
@@ -286,9 +286,9 @@ func calculate(n int) int {
 
 		// Act
 		candidates, err := gomut.DiscoverCandidates(root, []string{"."}, result.Target{
-	Mode:  result.TargetModePackage,
-	Value: ".",
-}, nil)
+			Mode:  result.TargetModePackage,
+			Value: ".",
+		}, nil)
 
 		// Assert
 		require.NoError(t, err)
@@ -341,9 +341,9 @@ func BreakInsideSwitch(values []int) int {
 
 		// Act
 		candidates, err := gomut.DiscoverCandidates(root, []string{"./sample"}, result.Target{
-	Mode:  result.TargetModePackage,
-	Value: "./sample",
-}, nil)
+			Mode:  result.TargetModePackage,
+			Value: "./sample",
+		}, nil)
 
 		// Assert
 		require.NoError(t, err)
@@ -393,9 +393,9 @@ func CountUpTo(limit int) int {
 
 		// Act
 		candidates, err := gomut.DiscoverCandidates(root, []string{"./sample"}, result.Target{
-	Mode:  result.TargetModePackage,
-	Value: "./sample",
-}, nil)
+			Mode:  result.TargetModePackage,
+			Value: "./sample",
+		}, nil)
 
 		// Assert
 		require.NoError(t, err)
