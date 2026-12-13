@@ -1,0 +1,28 @@
+{
+  "description": "Run the coding quality gate when Codex finishes a turn.",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "gate=\"$HOME/.agents/skills/coding-quality-gate/scripts/run_quality_gate.py\"; if [ -f \"$gate\" ]; then root=$(git rev-parse --show-toplevel) || exit $?; GOCACHE=${GOCACHE:-/tmp/gomut-gocache} python3 \"$gate\" --repo-root \"$root\" >/dev/null || exit $?; fi; printf '%s\\n' '{\"continue\":true}'",
+            "timeout": 900,
+            "statusMessage": "Running coding-quality-gate"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if command -v graphify >/dev/null 2>&1; then graphify hook-check; elif [ -x \"$HOME/.local/bin/graphify\" ]; then \"$HOME/.local/bin/graphify\" hook-check; fi"
+          }
+        ]
+      }
+    ]
+  }
+}

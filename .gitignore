@@ -3,7 +3,8 @@ mutations.jsonl
 report.html
 report.sarif
 .cache/
-.codex/
+.codex/*
+!.codex/hooks.json
 # Keep the persistent graph and its human-readable report; ignore generated
 # visualizations, caches, runtime metadata, and local interpreter state.
 graphify-out/*
