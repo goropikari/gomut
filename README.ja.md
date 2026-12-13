@@ -34,7 +34,7 @@ go install ./cmd/gomut
 
 ## Dev Container
 
-このリポジトリには Go 1.26 向けの dev container が含まれています。
+このリポジトリには Go 1.27 向けの dev container が含まれています。
 
 開発用ツールが必要な場合は、次を実行してください。
 
@@ -313,7 +313,7 @@ exclude:
 ## 前提条件
 
 - mutation 実行前に baseline の `go test` が通ること
-- Go 1.26 以上が必要
+- Go 1.27 以上が必要
 - `diff` では git が必要
 
 ## テスト

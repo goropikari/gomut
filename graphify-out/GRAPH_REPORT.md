@@ -2,19 +2,19 @@
 
 ## Corpus Check
 
-- 70 files · ~33,283 words
+- 70 files · ~33,274 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 4 file(s) not represented in the graph (top: (none) 4)
 
 ## Summary
 
-- 819 nodes · 1682 edges · 68 communities (39 shown, 29 thin omitted)
+- 838 nodes · 1700 edges · 68 communities (36 shown, 32 thin omitted)
 - Extraction: 91% EXTRACTED · 9% INFERRED · 0% AMBIGUOUS · INFERRED: 147 edges (avg confidence: 0.82)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
 
-- Built from commit: `760251d9`
+- Built from commit: `51620b4f`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -38,7 +38,7 @@
 - diff.go
 - diff_test.go
 - sarif_report.go
-- required
+- steps
 - .initConfig
 - properties
 - sarif_output_test.go
@@ -54,13 +54,12 @@
 - exclude
 - type
 - github.com/goropikari/gomut
-- not_covered
-- summary
-- enum
-- jsonl-record.schema.json
-- target
+- command.go
+- config.go
+- filter.go
 - required
-- lived
+- isolation_test.go
+- util_test.go
 
 ## God Nodes (most connected - your core abstractions)
 
@@ -96,7 +95,7 @@
 
 - **Gomut Quality Workflow** — gomut_testing_practices, gomut_quality_contract, gomut_ci_pipeline, github_pull_request_template_document [INFERRED 0.85]
 
-## Communities (68 total, 29 thin omitted)
+## Communities (68 total, 32 thin omitted)
 
 ### Community 0 - "sample.go"
 
@@ -140,13 +139,13 @@ Nodes (28): initGitRepo(), runGit(), TestDiffFiles(), TestDiscoverCandidatesWith
 
 ### Community 8 - "properties"
 
-Cohesion: 0.15
-Nodes (13): minimum, type, minimum, type, killed, not_viable, timed_out, total (+5 more)
+Cohesion: 0.07
+Nodes (32): killed, lived, not_covered, not_viable, timed_out, minimum, type, minimum (+24 more)
 
 ### Community 9 - "isolation.go"
 
-Cohesion: 0.19
-Nodes (19): copyExcludeMatcher, copyDirectory(), copyExcludeNamePatternMatches(), copyExcludePathPatternMatches(), copyExcludePatternMatches(), copyExcludeTreePatternMatches(), copyFile(), copyRegularFile() (+11 more)
+Cohesion: 0.21
+Nodes (18): copyExcludeMatcher, copyDirectory(), copyExcludeNamePatternMatches(), copyExcludePathPatternMatches(), copyExcludePatternMatches(), copyExcludeTreePatternMatches(), copyFile(), copyRegularFile() (+10 more)
 
 ### Community 10 - "MutationKind"
 
@@ -160,8 +159,8 @@ Nodes (13): ExclusionFilter, parsedExclusionFile, candidateNodesAtLine(), commen
 
 ### Community 12 - "enum"
 
-Cohesion: 0.04
-Nodes (49): type, arithmetic_operator, assignment_arithmetic, assignment_bitwise, assignment_shift, bitwise_operator, boolean_literal, comparison_operator (+41 more)
+Cohesion: 0.05
+Nodes (38): type, arithmetic_operator, assignment_arithmetic, assignment_bitwise, assignment_shift, bitwise_operator, boolean_literal, comparison_operator (+30 more)
 
 ### Community 13 - "progress.go"
 
@@ -180,18 +179,18 @@ Nodes (14): diffHunk, TestApplyMutation(), TestDiffCommand(), TestNormalizeTestA
 
 ### Community 17 - "diff_test.go"
 
-Cohesion: 0.07
-Nodes (26): BaselineConfig, Config, ConfigTarget, IsolationConfig, KindConfig, normalizedTestArgs, yamlStringList, consumeFlagValue() (+18 more)
+Cohesion: 0.24
+Nodes (4): collectMutationKinds(), findCandidateByKindAndOriginal(), TestDiscoverCandidates(), TestDiscoverCandidatesForCondition()
 
 ### Community 18 - "sarif_report.go"
 
-Cohesion: 0.21
-Nodes (17): buildSARIFLog(), buildSARIFMessage(), mutationKindDescription(), sarifLevelForResult(), WriteSARIF(), sarifArtifactLocation, sarifLocation, sarifLog (+9 more)
+Cohesion: 0.25
+Nodes (15): buildSARIFLog(), buildSARIFMessage(), mutationKindDescription(), sarifLevelForResult(), sarifArtifactLocation, sarifLocation, sarifLog, sarifMessage (+7 more)
 
-### Community 20 - "required"
+### Community 20 - "steps"
 
-Cohesion: 0.29
-Nodes (10): killed, lived, not_covered, not_viable, timed_out, result, enum, type (+2 more)
+Cohesion: 0.11
+Nodes (18): jobs, lint-and-format, runs-on, steps, name, on, pull_request, push (+10 more)
 
 ### Community 22 - "properties"
 
@@ -258,62 +257,47 @@ Nodes (4): items, type, type, exclude
 Cohesion: 0.50
 Nodes (4): $ref, type, items, type
 
-### Community 54 - "not_covered"
+### Community 54 - "command.go"
 
-Cohesion: 0.67
-Nodes (3): minimum, type, not_covered
+Cohesion: 0.16
+Nodes (7): normalizedTestArgs, consumeFlagValue(), consumeOptionalStringFlag(), containsHelpFlag(), isDiffInvocation(), isInitInvocation(), NormalizeTestArgs()
 
-### Community 55 - "summary"
-
-Cohesion: 0.67
-Nodes (3): summary, additionalProperties, type
-
-### Community 56 - "enum"
-
-Cohesion: 0.25
-Nodes (8): diff, package, enum, type, mode, value, properties, type
-
-### Community 57 - "jsonl-record.schema.json"
+### Community 55 - "config.go"
 
 Cohesion: 0.18
-Nodes (10): additionalProperties, type, $id, properties, command, started_at, $schema, oneOf (+2 more)
+Nodes (11): BaselineConfig, Config, ConfigTarget, IsolationConfig, KindConfig, yamlStringList, DefaultConfigPath(), isolationCopyExclude() (+3 more)
 
-### Community 58 - "target"
+### Community 56 - "filter.go"
 
-Cohesion: 0.33
-Nodes (6): target, additionalProperties, required, type, mode, value
+Cohesion: 0.50
+Nodes (3): ParseMutationResultFilter(), parseMutationResultToken(), TestParseMutationResultFilter()
 
-### Community 59 - "required"
+### Community 57 - "required"
 
-Cohesion: 0.33
-Nodes (6): required, command, mutation, started_at, summary, target
-
-### Community 63 - "lived"
-
-Cohesion: 0.67
-Nodes (3): minimum, type, lived
+Cohesion: 0.05
+Nodes (41): additionalProperties, type, $id, diff, package, enum, type, additionalProperties (+33 more)
 
 ## Knowledge Gaps
 
-- **87 isolated node(s):** `arithmetic_operator`, `assignment_arithmetic`, `assignment_bitwise`, `assignment_shift`, `bitwise_operator` (+82 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 239 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **29 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **87 isolated node(s):** `github.com/goropikari/gomut`, `arithmetic_operator`, `assignment_arithmetic`, `assignment_bitwise`, `assignment_shift` (+82 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 249 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **32 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Candidate` connect `Candidate` to `parallel_test.go`, `Record`, `discovery.go`, `MutationKind`, `ExclusionFilter`, `diff_test.go`?**
-  _High betweenness centrality (0.033) - this node is a cross-community bridge._
-- **What connects `arithmetic_operator`, `assignment_arithmetic`, `assignment_bitwise` to the rest of the system?**
+- **Why does `Candidate` connect `Candidate` to `parallel_test.go`, `Record`, `discovery.go`, `MutationKind`, `ExclusionFilter`, `diff_test.go`, `types.go`?**
+  _High betweenness centrality (0.032) - this node is a cross-community bridge._
+- **What connects `github.com/goropikari/gomut`, `arithmetic_operator`, `assignment_arithmetic` to the rest of the system?**
   _87 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `sample.go` be split into smaller, more focused modules?**
   _Cohesion score 0.06041986687147977 - nodes in this community are weakly interconnected._
 - **Why does `runCommandInDir()` connect `runCommandInDir` to `diff_test.go`, `parallel_test.go`, `sarif_output_test.go`?**
-  _High betweenness centrality (0.031) - this node is a cross-community bridge._
+  _High betweenness centrality (0.030) - this node is a cross-community bridge._
 - **Should `enum` be split into smaller, more focused modules?**
   _Cohesion score 0.04878048780487805 - nodes in this community are weakly interconnected._
 - **Why does `TestCommandRunSARIFOutput()` connect `sarif_output_test.go` to `runCommandInDir`?**
-  _High betweenness centrality (0.015) - this node is a cross-community bridge._
+  _High betweenness centrality (0.014) - this node is a cross-community bridge._
 - **Should `Record` be split into smaller, more focused modules?**
-  _Cohesion score 0.09220779220779221 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.08825248392752776 - nodes in this community are weakly interconnected._

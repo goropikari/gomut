@@ -136,7 +136,7 @@ cmd/gomut/main.go
 ## 実行前提
 
 - mutation 実行前に baseline の `go test` が通ること
-- Go 1.26 以上を前提にする
+- Go 1.27 以上を前提にする
 - `diff` では git が利用可能であること
 
 ## 今後の拡張余地

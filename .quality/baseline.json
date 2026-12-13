@@ -167,7 +167,7 @@
     "Baseline tests not passing before mutation execution"
   ],
   "assumptions": [
-    "Go 1.26 or newer is required by go.mod and AGENTS.md.",
+    "Go 1.27 or newer is required by go.mod and AGENTS.md.",
     "golangci-lint, dprint, and gitleaks are repository tooling requirements because CI and Makefile invoke them.",
     "No repository-specific inspection tool is needed: stable build, test, race, vet, lint, format, secret, diff, schema, and integration oracles already exist.",
     "graphify structural analysis is available in graphify-out/graph.json and GRAPH_REPORT.md; it reports 773 nodes, 1516 edges, 44 communities, and no import cycles. Its inferred edges remain advisory and were cross-checked against repository files.",

@@ -34,7 +34,7 @@ go install ./cmd/gomut
 
 ## Dev Container
 
-The repository includes a dev container configured for Go 1.26.
+The repository includes a dev container configured for Go 1.27.
 
 If you need the development tools, run:
 
@@ -323,7 +323,7 @@ The default `standard` kind set is:
 ## Preconditions
 
 - Baseline `go test` must pass before mutation testing starts
-- Go 1.26 or later is required
+- Go 1.27 or later is required
 - `diff` requires git
 
 ## Testing
