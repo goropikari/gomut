@@ -1,20 +1,23 @@
-.PHONY: all fmt fix lint install install-codex install-dprint install-gitleaks install-dev-tools
+.PHONY: all fmt fix lint gitleaks install install-codex install-dprint install-gitleaks install-golangci-lint install-dev-tools
 
 GOCACHE ?= /tmp/gomut-gocache
 GOLANGCI_LINT_CACHE ?= $(CURDIR)/.cache/golangci-lint
+GOLANGCI_LINT_VERSION := v2.16.0
+GOLANGCI_LINT := $(CURDIR)/.cache/bin/$(GOLANGCI_LINT_VERSION)/golangci-lint
 LOCAL_BIN ?= $(HOME)/.local/bin
 DPRINT_INSTALL ?= $(HOME)/.dprint
+DPRINT_CACHE_DIR ?= $(CURDIR)/.cache/dprint
 export PATH := $(DPRINT_INSTALL)/bin:$(LOCAL_BIN):$(PATH)
 
 fmt: fix
-	GOCACHE=$(GOCACHE) GOLANGCI_LINT_CACHE=$(GOLANGCI_LINT_CACHE) golangci-lint fmt
-	dprint fmt
+	GOCACHE=$(GOCACHE) GOLANGCI_LINT_CACHE=$(GOLANGCI_LINT_CACHE) "$(GOLANGCI_LINT)" fmt
+	DPRINT_CACHE_DIR="$(DPRINT_CACHE_DIR)" dprint fmt
 
-fix:
-	GOCACHE=$(GOCACHE) GOLANGCI_LINT_CACHE=$(GOLANGCI_LINT_CACHE) golangci-lint run --fix ./...
+fix: $(GOLANGCI_LINT)
+	GOCACHE=$(GOCACHE) GOLANGCI_LINT_CACHE=$(GOLANGCI_LINT_CACHE) "$(GOLANGCI_LINT)" run --fix ./...
 
 lint: gitleaks fmt
-	GOCACHE=$(GOCACHE) GOLANGCI_LINT_CACHE=$(GOLANGCI_LINT_CACHE) golangci-lint run ./...
+	GOCACHE=$(GOCACHE) GOLANGCI_LINT_CACHE=$(GOLANGCI_LINT_CACHE) "$(GOLANGCI_LINT)" run ./...
 
 gitleaks:
 	gitleaks detect --no-banner --redact --source .
@@ -51,4 +54,10 @@ install-gitleaks:
 		rm -rf "$$tmpdir"; \
 	fi
 
-install-dev-tools: install-codex install-dprint install-gitleaks
+install-golangci-lint: $(GOLANGCI_LINT)
+
+$(GOLANGCI_LINT): go.mod
+	GOBIN="$(@D)" GOCACHE=$(GOCACHE) GOTOOLCHAIN="$$(go env GOVERSION)" \
+		go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@$(GOLANGCI_LINT_VERSION)
+
+install-dev-tools: install-codex install-dprint install-gitleaks install-golangci-lint

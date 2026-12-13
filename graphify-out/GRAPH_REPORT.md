@@ -2,7 +2,7 @@
 
 ## Corpus Check
 
-- 70 files · ~33,274 words
+- 70 files · ~33,555 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 4 file(s) not represented in the graph (top: (none) 4)
 
@@ -14,7 +14,7 @@
 
 ## Graph Freshness
 
-- Built from commit: `51620b4f`
+- Built from commit: `5864982c`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -279,7 +279,7 @@ Nodes (41): additionalProperties, type, $id, diff, package, enum, type, addition
 
 ## Knowledge Gaps
 
-- **87 isolated node(s):** `github.com/goropikari/gomut`, `arithmetic_operator`, `assignment_arithmetic`, `assignment_bitwise`, `assignment_shift` (+82 more)
+- **87 isolated node(s):** `arithmetic_operator`, `assignment_arithmetic`, `assignment_bitwise`, `assignment_shift`, `bitwise_operator` (+82 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 249 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **32 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -289,7 +289,7 @@ _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Candidate` connect `Candidate` to `parallel_test.go`, `Record`, `discovery.go`, `MutationKind`, `ExclusionFilter`, `diff_test.go`, `types.go`?**
   _High betweenness centrality (0.032) - this node is a cross-community bridge._
-- **What connects `github.com/goropikari/gomut`, `arithmetic_operator`, `assignment_arithmetic` to the rest of the system?**
+- **What connects `arithmetic_operator`, `assignment_arithmetic`, `assignment_bitwise` to the rest of the system?**
   _87 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `sample.go` be split into smaller, more focused modules?**
   _Cohesion score 0.06041986687147977 - nodes in this community are weakly interconnected._
