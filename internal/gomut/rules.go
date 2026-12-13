@@ -98,40 +98,40 @@ var unaryMutationSpecs = map[token.Token]unaryMutationSpec{
 	token.XOR: {kind: result.MutationKindUnaryBitwiseNot},
 }
 
-func mutationCandidateFromNode(root string, fset *token.FileSet, src []byte, astFile *ast.File, file, pkg string, node ast.Node, ancestors []ast.Node, target result.Target, coverage result.FileCoverage) (result.Candidate, bool) {
+func mutationCandidateFromNode(root string, fset *token.FileSet, src []byte, astFile *ast.File, file, pkg string, node ast.Node, ancestors []ast.Node, target result.Target) (result.Candidate, bool) {
 	finders := []func() (result.Candidate, bool){
 		func() (result.Candidate, bool) {
-			return mutationFromBinaryNode(root, fset, src, file, pkg, node, target, coverage)
+			return mutationFromBinaryNode(root, fset, src, file, pkg, node, target)
 		},
 		func() (result.Candidate, bool) {
-			return mutationFromBooleanNode(root, fset, src, file, pkg, node, target, coverage)
+			return mutationFromBooleanNode(root, fset, src, file, pkg, node, target)
 		},
 		func() (result.Candidate, bool) {
-			return mutationFromBasicLitNode(root, fset, src, astFile, file, pkg, node, target, coverage)
+			return mutationFromBasicLitNode(root, fset, src, astFile, file, pkg, node, target)
 		},
 		func() (result.Candidate, bool) {
-			return mutationFromUnaryNode(root, fset, src, file, pkg, node, target, coverage)
+			return mutationFromUnaryNode(root, fset, src, file, pkg, node, target)
 		},
 		func() (result.Candidate, bool) {
-			return mutationFromAssignNode(root, fset, src, file, pkg, node, target, coverage)
+			return mutationFromAssignNode(root, fset, src, file, pkg, node, target)
 		},
 		func() (result.Candidate, bool) {
-			return mutationFromIncDecNode(root, fset, src, file, pkg, node, target, coverage)
+			return mutationFromIncDecNode(root, fset, src, file, pkg, node, target)
 		},
 		func() (result.Candidate, bool) {
-			return mutationFromBranchNode(root, fset, src, file, pkg, node, ancestors, target, coverage)
+			return mutationFromBranchNode(root, fset, src, file, pkg, node, ancestors, target)
 		},
 		func() (result.Candidate, bool) {
-			return mutationFromIfNode(root, fset, src, file, pkg, node, target, coverage)
+			return mutationFromIfNode(root, fset, src, file, pkg, node, target)
 		},
 		func() (result.Candidate, bool) {
-			return mutationFromForNode(root, fset, src, file, pkg, node, target, coverage)
+			return mutationFromForNode(root, fset, src, file, pkg, node, target)
 		},
 		func() (result.Candidate, bool) {
-			return mutationFromSwitchNode(root, fset, src, file, pkg, node, target, coverage)
+			return mutationFromSwitchNode(root, fset, src, file, pkg, node, target)
 		},
 		func() (result.Candidate, bool) {
-			return mutationFromReturnNode(root, fset, src, file, pkg, node, target, coverage)
+			return mutationFromReturnNode(root, fset, src, file, pkg, node, target)
 		},
 	}
 
@@ -144,29 +144,29 @@ func mutationCandidateFromNode(root string, fset *token.FileSet, src []byte, ast
 	return result.Candidate{}, false
 }
 
-func mutationFromBinaryNode(root string, fset *token.FileSet, src []byte, file, pkg string, node ast.Node, target result.Target, coverage result.FileCoverage) (result.Candidate, bool) {
+func mutationFromBinaryNode(root string, fset *token.FileSet, src []byte, file, pkg string, node ast.Node, target result.Target) (result.Candidate, bool) {
 	binaryNode, ok := node.(*ast.BinaryExpr)
 	if !ok {
 		return result.Candidate{}, false
 	}
 
-	if candidate, ok := mutationFromNilCheckBinaryExpr(root, fset, src, file, pkg, binaryNode, target, coverage); ok {
+	if candidate, ok := mutationFromNilCheckBinaryExpr(root, fset, src, file, pkg, binaryNode, target); ok {
 		return candidate, true
 	}
 
-	return mutationFromBinaryExpr(root, fset, src, file, pkg, binaryNode, target, coverage)
+	return mutationFromBinaryExpr(root, fset, src, file, pkg, binaryNode, target)
 }
 
-func mutationFromBooleanNode(root string, fset *token.FileSet, src []byte, file, pkg string, node ast.Node, target result.Target, coverage result.FileCoverage) (result.Candidate, bool) {
+func mutationFromBooleanNode(root string, fset *token.FileSet, src []byte, file, pkg string, node ast.Node, target result.Target) (result.Candidate, bool) {
 	ident, ok := node.(*ast.Ident)
 	if !ok {
 		return result.Candidate{}, false
 	}
 
-	return mutationFromBooleanLiteral(root, fset, src, file, pkg, ident, target, coverage)
+	return mutationFromBooleanLiteral(root, fset, src, file, pkg, ident, target)
 }
 
-func mutationFromBasicLitNode(root string, fset *token.FileSet, src []byte, astFile *ast.File, file, pkg string, node ast.Node, target result.Target, coverage result.FileCoverage) (result.Candidate, bool) {
+func mutationFromBasicLitNode(root string, fset *token.FileSet, src []byte, astFile *ast.File, file, pkg string, node ast.Node, target result.Target) (result.Candidate, bool) {
 	basicLit, ok := node.(*ast.BasicLit)
 	if !ok {
 		return result.Candidate{}, false
@@ -176,7 +176,7 @@ func mutationFromBasicLitNode(root string, fset *token.FileSet, src []byte, astF
 		return result.Candidate{}, false
 	}
 
-	return mutationFromBasicLit(root, fset, src, file, pkg, basicLit, target, coverage)
+	return mutationFromBasicLit(root, fset, src, file, pkg, basicLit, target)
 }
 
 func isImportPathBasicLit(astFile *ast.File, node *ast.BasicLit) bool {
@@ -193,70 +193,70 @@ func isImportPathBasicLit(astFile *ast.File, node *ast.BasicLit) bool {
 	return false
 }
 
-func mutationFromUnaryNode(root string, fset *token.FileSet, src []byte, file, pkg string, node ast.Node, target result.Target, coverage result.FileCoverage) (result.Candidate, bool) {
+func mutationFromUnaryNode(root string, fset *token.FileSet, src []byte, file, pkg string, node ast.Node, target result.Target) (result.Candidate, bool) {
 	unaryExpr, ok := node.(*ast.UnaryExpr)
 	if !ok {
 		return result.Candidate{}, false
 	}
 
-	return mutationFromUnaryExpr(root, fset, src, file, pkg, unaryExpr, target, coverage)
+	return mutationFromUnaryExpr(root, fset, src, file, pkg, unaryExpr, target)
 }
 
-func mutationFromAssignNode(root string, fset *token.FileSet, src []byte, file, pkg string, node ast.Node, target result.Target, coverage result.FileCoverage) (result.Candidate, bool) {
+func mutationFromAssignNode(root string, fset *token.FileSet, src []byte, file, pkg string, node ast.Node, target result.Target) (result.Candidate, bool) {
 	assignStmt, ok := node.(*ast.AssignStmt)
 	if !ok {
 		return result.Candidate{}, false
 	}
 
-	return mutationFromAssignStmt(root, fset, src, file, pkg, assignStmt, target, coverage)
+	return mutationFromAssignStmt(root, fset, src, file, pkg, assignStmt, target)
 }
 
-func mutationFromIncDecNode(root string, fset *token.FileSet, src []byte, file, pkg string, node ast.Node, target result.Target, coverage result.FileCoverage) (result.Candidate, bool) {
+func mutationFromIncDecNode(root string, fset *token.FileSet, src []byte, file, pkg string, node ast.Node, target result.Target) (result.Candidate, bool) {
 	incDecStmt, ok := node.(*ast.IncDecStmt)
 	if !ok {
 		return result.Candidate{}, false
 	}
 
-	return mutationFromIncDecStmt(root, fset, src, file, pkg, incDecStmt, target, coverage)
+	return mutationFromIncDecStmt(root, fset, src, file, pkg, incDecStmt, target)
 }
 
-func mutationFromIfNode(root string, fset *token.FileSet, src []byte, file, pkg string, node ast.Node, target result.Target, coverage result.FileCoverage) (result.Candidate, bool) {
+func mutationFromIfNode(root string, fset *token.FileSet, src []byte, file, pkg string, node ast.Node, target result.Target) (result.Candidate, bool) {
 	ifStmt, ok := node.(*ast.IfStmt)
 	if !ok {
 		return result.Candidate{}, false
 	}
 
-	return mutationFromConditionExpr(root, fset, src, file, pkg, ifStmt.Cond, result.MutationKindControlFlow, target, coverage)
+	return mutationFromConditionExpr(root, fset, src, file, pkg, ifStmt.Cond, result.MutationKindControlFlow, target)
 }
 
-func mutationFromForNode(root string, fset *token.FileSet, src []byte, file, pkg string, node ast.Node, target result.Target, coverage result.FileCoverage) (result.Candidate, bool) {
+func mutationFromForNode(root string, fset *token.FileSet, src []byte, file, pkg string, node ast.Node, target result.Target) (result.Candidate, bool) {
 	forStmt, ok := node.(*ast.ForStmt)
 	if !ok {
 		return result.Candidate{}, false
 	}
 
-	return mutationFromConditionExpr(root, fset, src, file, pkg, forStmt.Cond, result.MutationKindControlFlow, target, coverage)
+	return mutationFromConditionExpr(root, fset, src, file, pkg, forStmt.Cond, result.MutationKindControlFlow, target)
 }
 
-func mutationFromSwitchNode(root string, fset *token.FileSet, src []byte, file, pkg string, node ast.Node, target result.Target, coverage result.FileCoverage) (result.Candidate, bool) {
+func mutationFromSwitchNode(root string, fset *token.FileSet, src []byte, file, pkg string, node ast.Node, target result.Target) (result.Candidate, bool) {
 	switchStmt, ok := node.(*ast.SwitchStmt)
 	if !ok {
 		return result.Candidate{}, false
 	}
 
-	return mutationFromConditionExpr(root, fset, src, file, pkg, switchStmt.Tag, result.MutationKindSwitchCondition, target, coverage)
+	return mutationFromConditionExpr(root, fset, src, file, pkg, switchStmt.Tag, result.MutationKindSwitchCondition, target)
 }
 
-func mutationFromReturnNode(root string, fset *token.FileSet, src []byte, file, pkg string, node ast.Node, target result.Target, coverage result.FileCoverage) (result.Candidate, bool) {
+func mutationFromReturnNode(root string, fset *token.FileSet, src []byte, file, pkg string, node ast.Node, target result.Target) (result.Candidate, bool) {
 	returnStmt, ok := node.(*ast.ReturnStmt)
 	if !ok {
 		return result.Candidate{}, false
 	}
 
-	return mutationFromReturnStmt(root, fset, src, file, pkg, returnStmt, target, coverage)
+	return mutationFromReturnStmt(root, fset, src, file, pkg, returnStmt, target)
 }
 
-func mutationFromBooleanLiteral(root string, fset *token.FileSet, src []byte, file, pkg string, node *ast.Ident, target result.Target, coverage result.FileCoverage) (result.Candidate, bool) {
+func mutationFromBooleanLiteral(root string, fset *token.FileSet, src []byte, file, pkg string, node *ast.Ident, target result.Target) (result.Candidate, bool) {
 	if node == nil || (node.Name != "true" && node.Name != "false") {
 		return result.Candidate{}, false
 	}
@@ -285,11 +285,10 @@ func mutationFromBooleanLiteral(root string, fset *token.FileSet, src []byte, fi
 		Start:       start,
 		End:         end,
 		PackagePath: pkg,
-		Covered:     lineCovered(coverage, line),
 	}, true
 }
 
-func mutationFromBasicLit(root string, fset *token.FileSet, src []byte, file, pkg string, node *ast.BasicLit, target result.Target, coverage result.FileCoverage) (result.Candidate, bool) {
+func mutationFromBasicLit(root string, fset *token.FileSet, src []byte, file, pkg string, node *ast.BasicLit, target result.Target) (result.Candidate, bool) {
 	if node == nil {
 		return result.Candidate{}, false
 	}
@@ -323,11 +322,10 @@ func mutationFromBasicLit(root string, fset *token.FileSet, src []byte, file, pk
 		Start:       start,
 		End:         end,
 		PackagePath: pkg,
-		Covered:     lineCovered(coverage, line),
 	}, true
 }
 
-func mutationFromUnaryExpr(root string, fset *token.FileSet, src []byte, file, pkg string, node *ast.UnaryExpr, target result.Target, coverage result.FileCoverage) (result.Candidate, bool) {
+func mutationFromUnaryExpr(root string, fset *token.FileSet, src []byte, file, pkg string, node *ast.UnaryExpr, target result.Target) (result.Candidate, bool) {
 	if node == nil {
 		return result.Candidate{}, false
 	}
@@ -358,11 +356,10 @@ func mutationFromUnaryExpr(root string, fset *token.FileSet, src []byte, file, p
 		Start:       pos.Offset,
 		End:         end.Offset,
 		PackagePath: pkg,
-		Covered:     lineCovered(coverage, line),
 	}, true
 }
 
-func mutationFromNilCheckBinaryExpr(root string, fset *token.FileSet, src []byte, file, pkg string, node *ast.BinaryExpr, target result.Target, coverage result.FileCoverage) (result.Candidate, bool) {
+func mutationFromNilCheckBinaryExpr(root string, fset *token.FileSet, src []byte, file, pkg string, node *ast.BinaryExpr, target result.Target) (result.Candidate, bool) {
 	if node.Op != token.EQL && node.Op != token.NEQ {
 		return result.Candidate{}, false
 	}
@@ -395,11 +392,10 @@ func mutationFromNilCheckBinaryExpr(root string, fset *token.FileSet, src []byte
 		Start:       start,
 		End:         end,
 		PackagePath: pkg,
-		Covered:     lineCovered(coverage, line),
 	}, true
 }
 
-func mutationFromBinaryExpr(root string, fset *token.FileSet, src []byte, file, pkg string, node *ast.BinaryExpr, target result.Target, coverage result.FileCoverage) (result.Candidate, bool) {
+func mutationFromBinaryExpr(root string, fset *token.FileSet, src []byte, file, pkg string, node *ast.BinaryExpr, target result.Target) (result.Candidate, bool) {
 	spec, ok := binaryMutationSpecs[node.Op]
 	if !ok {
 		return result.Candidate{}, false
@@ -424,11 +420,10 @@ func mutationFromBinaryExpr(root string, fset *token.FileSet, src []byte, file, 
 		Start:       start,
 		End:         end,
 		PackagePath: pkg,
-		Covered:     lineCovered(coverage, line),
 	}, true
 }
 
-func mutationFromReturnStmt(root string, fset *token.FileSet, src []byte, file, pkg string, node *ast.ReturnStmt, target result.Target, coverage result.FileCoverage) (result.Candidate, bool) {
+func mutationFromReturnStmt(root string, fset *token.FileSet, src []byte, file, pkg string, node *ast.ReturnStmt, target result.Target) (result.Candidate, bool) {
 	if len(node.Results) != 1 {
 		return result.Candidate{}, false
 	}
@@ -469,7 +464,6 @@ func mutationFromReturnStmt(root string, fset *token.FileSet, src []byte, file, 
 			Start:       start,
 			End:         end,
 			PackagePath: pkg,
-			Covered:     lineCovered(coverage, line),
 		}, true
 	}
 
@@ -482,11 +476,10 @@ func mutationFromReturnStmt(root string, fset *token.FileSet, src []byte, file, 
 		Start:       start,
 		End:         end,
 		PackagePath: pkg,
-		Covered:     lineCovered(coverage, line),
 	}, true
 }
 
-func mutationFromAssignStmt(root string, fset *token.FileSet, src []byte, file, pkg string, node *ast.AssignStmt, target result.Target, coverage result.FileCoverage) (result.Candidate, bool) {
+func mutationFromAssignStmt(root string, fset *token.FileSet, src []byte, file, pkg string, node *ast.AssignStmt, target result.Target) (result.Candidate, bool) {
 	spec, ok := assignMutationSpecs[node.Tok]
 	if !ok {
 		spec, ok = arithmeticAssignMutationSpecs[node.Tok]
@@ -519,11 +512,10 @@ func mutationFromAssignStmt(root string, fset *token.FileSet, src []byte, file, 
 		Start:       start,
 		End:         end,
 		PackagePath: pkg,
-		Covered:     lineCovered(coverage, line),
 	}, true
 }
 
-func mutationFromIncDecStmt(root string, fset *token.FileSet, src []byte, file, pkg string, node *ast.IncDecStmt, target result.Target, coverage result.FileCoverage) (result.Candidate, bool) {
+func mutationFromIncDecStmt(root string, fset *token.FileSet, src []byte, file, pkg string, node *ast.IncDecStmt, target result.Target) (result.Candidate, bool) {
 	if node == nil {
 		return result.Candidate{}, false
 	}
@@ -552,11 +544,10 @@ func mutationFromIncDecStmt(root string, fset *token.FileSet, src []byte, file, 
 		Start:       start,
 		End:         end,
 		PackagePath: pkg,
-		Covered:     lineCovered(coverage, line),
 	}, true
 }
 
-func mutationFromBranchNode(root string, fset *token.FileSet, src []byte, file, pkg string, node ast.Node, ancestors []ast.Node, target result.Target, coverage result.FileCoverage) (result.Candidate, bool) {
+func mutationFromBranchNode(root string, fset *token.FileSet, src []byte, file, pkg string, node ast.Node, ancestors []ast.Node, target result.Target) (result.Candidate, bool) {
 	branchStmt, ok := node.(*ast.BranchStmt)
 	if !ok {
 		return result.Candidate{}, false
@@ -575,7 +566,7 @@ func mutationFromBranchNode(root string, fset *token.FileSet, src []byte, file, 
 		return result.Candidate{}, false
 	}
 
-	return loopControlCandidate(root, fset, src, file, pkg, branchStmt, replacement, target, coverage)
+	return loopControlCandidate(root, fset, src, file, pkg, branchStmt, replacement, target)
 }
 
 func loopControlReplacement(tok token.Token) (string, bool) {
@@ -589,7 +580,7 @@ func loopControlReplacement(tok token.Token) (string, bool) {
 	}
 }
 
-func loopControlCandidate(root string, fset *token.FileSet, src []byte, file, pkg string, branchStmt *ast.BranchStmt, replacement string, target result.Target, coverage result.FileCoverage) (result.Candidate, bool) {
+func loopControlCandidate(root string, fset *token.FileSet, src []byte, file, pkg string, branchStmt *ast.BranchStmt, replacement string, target result.Target) (result.Candidate, bool) {
 	pos := fset.Position(branchStmt.TokPos)
 	line := pos.Line
 
@@ -613,7 +604,6 @@ func loopControlCandidate(root string, fset *token.FileSet, src []byte, file, pk
 		Start:       start,
 		End:         end,
 		PackagePath: pkg,
-		Covered:     lineCovered(coverage, line),
 	}, true
 }
 
@@ -622,7 +612,7 @@ func isNilExpr(expr ast.Expr) bool {
 	return ok && ident.Name == "nil"
 }
 
-func mutationFromConditionExpr(root string, fset *token.FileSet, src []byte, file, pkg string, expr ast.Expr, kind result.MutationKind, target result.Target, coverage result.FileCoverage) (result.Candidate, bool) {
+func mutationFromConditionExpr(root string, fset *token.FileSet, src []byte, file, pkg string, expr ast.Expr, kind result.MutationKind, target result.Target) (result.Candidate, bool) {
 	if expr == nil {
 		return result.Candidate{}, false
 	}
@@ -651,7 +641,6 @@ func mutationFromConditionExpr(root string, fset *token.FileSet, src []byte, fil
 		Start:       pos.Offset,
 		End:         end.Offset,
 		PackagePath: pkg,
-		Covered:     lineCovered(coverage, line),
 	}, true
 }
 
@@ -671,20 +660,6 @@ func mutationAllowedByTarget(root, file string, line int, target result.Target) 
 	default:
 		return true
 	}
-}
-
-func lineCovered(coverage result.FileCoverage, line int) bool {
-	if len(coverage.Ranges) == 0 {
-		return true
-	}
-
-	for _, block := range coverage.Ranges {
-		if line >= block.StartLine && line <= block.EndLine && block.Covered {
-			return true
-		}
-	}
-
-	return false
 }
 
 func isLoopBranch(ancestors []ast.Node) bool {

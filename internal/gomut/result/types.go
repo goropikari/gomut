@@ -97,7 +97,9 @@ type FileCoverage struct {
 
 type CoverageRange struct {
 	StartLine int
+	StartCol  int
 	EndLine   int
+	EndCol    int
 	Covered   bool
 }
 

@@ -23,7 +23,7 @@ func TestCommandRunTypeFilter(t *testing.T) {
 		root := createResultFilterFixture(t)
 
 		// Act
-		stdout, stderr, err := runCommandInDir(t, root, []string{"./sample", "--type", "not-covered"})
+		stdout, stderr, err := runCommandInDir(t, root, []string{"./sample", "--type", "killed"})
 
 		// Assert
 		require.NoError(t, err)
@@ -32,20 +32,20 @@ func TestCommandRunTypeFilter(t *testing.T) {
 		require.NotEmpty(t, records)
 
 		for _, record := range records {
-			assert.Equal(t, result.MutationResultNotCovered, record.Mutation.Result)
+			assert.Equal(t, result.MutationResultKilled, record.Mutation.Result)
 		}
 
 		last := records[len(records)-1]
 		assert.Equal(t, len(records), last.Summary.Total)
-		assert.Equal(t, len(records), last.Summary.NotCovered)
-		assert.Zero(t, last.Summary.Killed)
+		assert.Equal(t, len(records), last.Summary.Killed)
+		assert.Zero(t, last.Summary.NotCovered)
 		assert.Zero(t, last.Summary.Lived)
 		assert.Zero(t, last.Summary.TimedOut)
 		assert.Zero(t, last.Summary.NotViable)
 		assert.Contains(t, stderr, "Mutation summary")
-		assert.Contains(t, stderr, "  killed: 0")
+		assert.Contains(t, stderr, "  killed: ")
 		assert.Contains(t, stderr, "  lived: 0")
-		assert.Contains(t, stderr, "  not covered: ")
+		assert.Contains(t, stderr, "  not covered: 0")
 		assert.Contains(t, stderr, "  timed out: 0")
 		assert.Contains(t, stderr, "  not viable: 0")
 	})

@@ -250,6 +250,8 @@ The `result` field uses these values:
 
 `--type` accepts these values in lower case, and also accepts hyphenated or space-separated forms such as `not-covered` and `timed-out`.
 
+Mutation runs use the baseline `go test` coverage profile to select candidates. Only mutations inside blocks with a positive execution count appear in the results and summary.
+
 ## Exclusions
 
 `gomut` supports multiple exclusion rules:

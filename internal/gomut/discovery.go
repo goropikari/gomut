@@ -2,8 +2,6 @@ package gomut
 
 import (
 	"context"
-	"crypto/sha256"
-	"encoding/hex"
 	"fmt"
 	"go/ast"
 	"go/parser"
@@ -18,6 +16,8 @@ import (
 	"github.com/goropikari/gomut/internal/gomut/result"
 )
 
+// DiscoverCandidates collects mutation candidates. A nil coverage map disables
+// coverage filtering.
 func DiscoverCandidates(root string, packages []string, target result.Target, coverage map[string]result.FileCoverage) ([]result.Candidate, error) {
 	candidates, _, err := discoverCandidates(root, packages, target, coverage, nil, result.MutationKindFilter{})
 	if err != nil {
@@ -100,28 +100,24 @@ func discoverFileCandidates(root, pkg, file string, target result.Target, covera
 	}
 
 	covered := coverage[repoRel(root, file)]
+	sourceFile := fset.File(astFile.Pos())
 
 	var (
 		candidates []result.Candidate
 		notices    []ExclusionNotice
 	)
 
-	var ancestors []ast.Node
-
-	ast.Inspect(astFile, func(n ast.Node) bool {
-		if n == nil {
-			if len(ancestors) > 0 {
-				ancestors = ancestors[:len(ancestors)-1]
-			}
-
-			return false
-		}
-
-		ancestors = append(ancestors, n)
-
-		if candidate, ok := mutationCandidateFromNode(root, fset, src, astFile, file, pkg, n, ancestors[:len(ancestors)-1], target, covered); ok {
+	ast.PreorderStack(astFile, nil, func(n ast.Node, ancestors []ast.Node) bool {
+		if candidate, ok := mutationCandidateFromNode(root, fset, src, astFile, file, pkg, n, ancestors, target); ok {
 			if !kindFilter.Matches(candidate.Kind) {
 				return true
+			}
+
+			if coverage != nil {
+				pos := sourceFile.PositionFor(sourceFile.Pos(candidate.Start), false)
+				if !positionCovered(covered, pos) {
+					return true
+				}
 			}
 
 			if filter != nil {
@@ -136,6 +132,7 @@ func discoverFileCandidates(root, pkg, file string, target result.Target, covera
 				}
 			}
 
+			candidate.Covered = true
 			candidates = append(candidates, candidate)
 		}
 
@@ -177,7 +174,13 @@ func runBaseline(ctx context.Context, root string, packages []string) (map[strin
 		return nil, err
 	}
 
-	coverProfilePath := baselineCoverProfilePath(packages)
+	profileDir, err := os.MkdirTemp("", "gomut-baseline-*")
+	if err != nil {
+		return nil, err
+	}
+	defer os.RemoveAll(profileDir)
+
+	coverProfilePath := filepath.Join(profileDir, "baseline.cover")
 	args := append([]string{"test", "-coverprofile", coverProfilePath}, packages...)
 	cmd := exec.CommandContext(ctx, "go", args...)
 	cmd.Dir = root
@@ -194,20 +197,6 @@ func runBaseline(ctx context.Context, root string, packages []string) (map[strin
 	}
 
 	return coverage, nil
-}
-
-func baselineCoverProfilePath(packages []string) string {
-	if len(packages) == 1 {
-		name := strings.ReplaceAll("gomut-"+strings.ReplaceAll(packages[0], "/", "-"), "...", "all") + ".cover"
-		return filepath.Join(os.TempDir(), name)
-	}
-
-	return filepath.Join(os.TempDir(), "gomut-baseline-"+baselineCoverProfileHash(packages)+".cover")
-}
-
-func baselineCoverProfileHash(packages []string) string {
-	hash := sha256.Sum256([]byte(strings.Join(packages, "\x00")))
-	return hex.EncodeToString(hash[:])
 }
 
 func listPackages(ctx context.Context, root, pattern string) ([]string, error) {
@@ -348,14 +337,14 @@ func coveragePath(root, path, modulePath string) string {
 }
 
 func parseCoverageBlock(spec string) (string, result.CoverageRange) {
-	parts := strings.Split(spec, ":")
-	if len(parts) != 2 {
+	separator := strings.LastIndexByte(spec, ':')
+	if separator < 0 {
 		return "", result.CoverageRange{}
 	}
 
-	file := filepath.ToSlash(parts[0])
+	file := filepath.ToSlash(spec[:separator])
 
-	ranges := strings.Split(parts[1], ",")
+	ranges := strings.Split(spec[separator+1:], ",")
 	if len(ranges) != 2 {
 		return "", result.CoverageRange{}
 	}
@@ -368,16 +357,33 @@ func parseCoverageBlock(spec string) (string, result.CoverageRange) {
 	}
 
 	startLine, err1 := strconv.Atoi(start[0])
-
 	endLine, err2 := strconv.Atoi(end[0])
-	if err1 != nil || err2 != nil {
+	startCol, err3 := strconv.Atoi(start[1])
+
+	endCol, err4 := strconv.Atoi(end[1])
+	if err1 != nil || err2 != nil || err3 != nil || err4 != nil {
 		return "", result.CoverageRange{}
 	}
 
 	return file, result.CoverageRange{
-		StartLine: startLine,
-		EndLine:   endLine,
+	StartLine: startLine,
+	StartCol:  startCol,
+	EndLine:   endLine,
+	EndCol:    endCol,
+}
+}
+
+func positionCovered(coverage result.FileCoverage, pos token.Position) bool {
+	for _, block := range coverage.Ranges {
+		started := pos.Line > block.StartLine || pos.Line == block.StartLine && pos.Column >= block.StartCol
+
+		beforeEnd := pos.Line < block.EndLine || pos.Line == block.EndLine && pos.Column < block.EndCol
+		if block.Covered && started && beforeEnd {
+			return true
+		}
 	}
+
+	return false
 }
 
 func appendCoverageBlock(fc result.FileCoverage, block result.CoverageRange, covered bool) result.FileCoverage {

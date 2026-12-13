@@ -156,9 +156,9 @@ func AlwaysDisabled() bool {
 
 		// Act
 		candidates, err := gomut.DiscoverCandidates(root, []string{"./sample"}, result.Target{
-			Mode:  result.TargetModePackage,
-			Value: "./sample",
-		}, map[string]result.FileCoverage{})
+	Mode:  result.TargetModePackage,
+	Value: "./sample",
+}, nil)
 
 		// Assert
 		require.NoError(t, err)
@@ -232,9 +232,9 @@ func Greeting() string {
 
 		// Act
 		candidates, err := gomut.DiscoverCandidates(root, []string{"./sample"}, result.Target{
-			Mode:  result.TargetModePackage,
-			Value: "./sample",
-		}, map[string]result.FileCoverage{})
+	Mode:  result.TargetModePackage,
+	Value: "./sample",
+}, nil)
 
 		// Assert
 		require.NoError(t, err)
@@ -291,9 +291,9 @@ func BreakInsideSwitch(values []int) int {
 
 		// Act
 		candidates, err := gomut.DiscoverCandidates(root, []string{"./sample"}, result.Target{
-			Mode:  result.TargetModePackage,
-			Value: "./sample",
-		}, map[string]result.FileCoverage{})
+	Mode:  result.TargetModePackage,
+	Value: "./sample",
+}, nil)
 
 		// Assert
 		require.NoError(t, err)
@@ -343,9 +343,9 @@ func CountUpTo(limit int) int {
 
 		// Act
 		candidates, err := gomut.DiscoverCandidates(root, []string{"./sample"}, result.Target{
-			Mode:  result.TargetModePackage,
-			Value: "./sample",
-		}, map[string]result.FileCoverage{})
+	Mode:  result.TargetModePackage,
+	Value: "./sample",
+}, nil)
 
 		// Assert
 		require.NoError(t, err)
