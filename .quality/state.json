@@ -1,24 +1,24 @@
 {
   "schema_version": 1,
   "baseline_version": "1.0.0",
-  "run_id": "e33f89c2-dedc-45d6-b0ce-f27b5d0c35da",
-  "started_at": "2026-12-13T16:19:45.917607+00:00",
-  "finished_at": "2026-12-13T16:20:21.871386+00:00",
-  "result": "PASS",
+  "run_id": "ddf20ff5-57d2-4ba0-ba74-8ed3b5f5bccf",
+  "started_at": "2026-12-13T16:27:04.031094+00:00",
+  "finished_at": "2026-12-13T16:27:09.980268+00:00",
+  "result": "FAIL",
   "checks": [
     {
       "id": "go-test",
       "status": "PASS",
       "command": "go test ./...",
       "exit_code": 0,
-      "evidence": "?   \tgithub.com/goropikari/gomut/cmd/gomut\t[no test files]\nok  \tgithub.com/goropikari/gomut/internal/gomut\t0.392s\nok  \tgithub.com/goropikari/gomut/internal/gomut/integration\t13.399s\nok  \tgithub.com/goropikari/gomut/internal/gomut/report\t(cached)\nok  \tgithub.com/goropikari/gomut/internal/gomut/result\t(cached)\nok  \tgithub.com/goropikari/gomut/sample\t(cached)\nok  \tgithub.com/goropikari/gomut/sample/alpha\t(cached)\nok  \tgithub.com/goropikari/gomut/sample/beta\t(cached)"
+      "evidence": "?   \tgithub.com/goropikari/gomut/cmd/gomut\t[no test files]\nok  \tgithub.com/goropikari/gomut/internal/gomut\t0.383s\nok  \tgithub.com/goropikari/gomut/internal/gomut/integration\t(cached)\nok  \tgithub.com/goropikari/gomut/internal/gomut/report\t(cached)\nok  \tgithub.com/goropikari/gomut/internal/gomut/result\t(cached)\nok  \tgithub.com/goropikari/gomut/sample\t(cached)\nok  \tgithub.com/goropikari/gomut/sample/alpha\t(cached)\nok  \tgithub.com/goropikari/gomut/sample/beta\t(cached)"
     },
     {
       "id": "go-test-race",
       "status": "PASS",
       "command": "go test -race ./...",
       "exit_code": 0,
-      "evidence": "?   \tgithub.com/goropikari/gomut/cmd/gomut\t[no test files]\nok  \tgithub.com/goropikari/gomut/internal/gomut\t1.447s\nok  \tgithub.com/goropikari/gomut/internal/gomut/integration\t14.142s\nok  \tgithub.com/goropikari/gomut/internal/gomut/report\t(cached)\nok  \tgithub.com/goropikari/gomut/internal/gomut/result\t(cached)\nok  \tgithub.com/goropikari/gomut/sample\t(cached)\nok  \tgithub.com/goropikari/gomut/sample/alpha\t(cached)\nok  \tgithub.com/goropikari/gomut/sample/beta\t(cached)"
+      "evidence": "?   \tgithub.com/goropikari/gomut/cmd/gomut\t[no test files]\nok  \tgithub.com/goropikari/gomut/internal/gomut\t1.416s\nok  \tgithub.com/goropikari/gomut/internal/gomut/integration\t(cached)\nok  \tgithub.com/goropikari/gomut/internal/gomut/report\t(cached)\nok  \tgithub.com/goropikari/gomut/internal/gomut/result\t(cached)\nok  \tgithub.com/goropikari/gomut/sample\t(cached)\nok  \tgithub.com/goropikari/gomut/sample/alpha\t(cached)\nok  \tgithub.com/goropikari/gomut/sample/beta\t(cached)"
     },
     {
       "id": "go-vet",
@@ -29,17 +29,17 @@
     },
     {
       "id": "make-lint",
-      "status": "PASS",
+      "status": "FAIL",
       "command": "make lint",
-      "exit_code": 0,
-      "evidence": "gitleaks detect --no-banner --redact --source .\nGOCACHE=/tmp/gomut-gocache GOLANGCI_LINT_CACHE=/home/ubuntu/workspace/github/gomut/.cache/golangci-lint golangci-lint run --fix ./...\n0 issues.\nGOCACHE=/tmp/gomut-gocache GOLANGCI_LINT_CACHE=/home/ubuntu/workspace/github/gomut/.cache/golangci-lint golangci-lint fmt\ndprint fmt\nFormatted \u001b[1m2\u001b[0m files.\nGOCACHE=/tmp/gomut-gocache GOLANGCI_LINT_CACHE=/home/ubuntu/workspace/github/gomut/.cache/golangci-lint golangci-lint run ./...\n0 issues.\n\n1:20AM INF 104 commits scanned.\n1:20AM INF scanned ~2433980 bytes (2.43 MB) in 262ms\n1:20AM INF no leaks found\nError saving incremental file /home/ubuntu/.cache/dprint/cache/incremental/6491444513960531367: Read-only file system (os error 30) (for '/home/ubuntu/.cache/dprint/cache/incremental/6491444513960531367')"
+      "exit_code": 2,
+      "evidence": "gitleaks detect --no-banner --redact --source .\nGOCACHE=/tmp/gomut-gocache GOLANGCI_LINT_CACHE=/home/ubuntu/workspace/github/gomut/.cache/golangci-lint golangci-lint run --fix ./...\n\n\u001b[90m1:27AM\u001b[0m \u001b[32mINF\u001b[0m \u001b[1m107 commits scanned.\u001b[0m\n\u001b[90m1:27AM\u001b[0m \u001b[32mINF\u001b[0m \u001b[1mscanned ~2778654 bytes (2.78 MB) in 276ms\u001b[0m\n\u001b[90m1:27AM\u001b[0m \u001b[32mINF\u001b[0m \u001b[1mno leaks found\u001b[0m\nError: can't load config: the Go language version (go1.26) used to build golangci-lint is lower than the targeted Go version (1.27.4)\nThe command is terminated due to an error: can't load config: the Go language version (go1.26) used to build golangci-lint is lower than the targeted Go version (1.27.4)\nmake: *** [Makefile:14: fix] Error 3"
     },
     {
       "id": "make-fmt",
-      "status": "PASS",
+      "status": "FAIL",
       "command": "make fmt",
-      "exit_code": 0,
-      "evidence": "GOCACHE=/tmp/gomut-gocache GOLANGCI_LINT_CACHE=/home/ubuntu/workspace/github/gomut/.cache/golangci-lint golangci-lint run --fix ./...\n0 issues.\nGOCACHE=/tmp/gomut-gocache GOLANGCI_LINT_CACHE=/home/ubuntu/workspace/github/gomut/.cache/golangci-lint golangci-lint fmt\ndprint fmt\n\nError saving incremental file /home/ubuntu/.cache/dprint/cache/incremental/6491444513960531367: Read-only file system (os error 30) (for '/home/ubuntu/.cache/dprint/cache/incremental/6491444513960531367')"
+      "exit_code": 2,
+      "evidence": "GOCACHE=/tmp/gomut-gocache GOLANGCI_LINT_CACHE=/home/ubuntu/workspace/github/gomut/.cache/golangci-lint golangci-lint run --fix ./...\n\nError: can't load config: the Go language version (go1.26) used to build golangci-lint is lower than the targeted Go version (1.27.4)\nThe command is terminated due to an error: can't load config: the Go language version (go1.26) used to build golangci-lint is lower than the targeted Go version (1.27.4)\nmake: *** [Makefile:14: fix] Error 3"
     },
     {
       "id": "git-diff-check",
@@ -53,7 +53,7 @@
       "status": "PASS",
       "command": "go run ./cmd/gomut ./sample --jsonl --progress=off",
       "exit_code": 0,
-      "evidence": "sample.go\",\"line\":139,\"kind\":\"comparison_operator\",\"original\":\"==\",\"replacement\":\"!=\",\"result\":\"KILLED\",\"message\":\"--- FAIL: TestSumUntilNegative (0.00s)\\n    --- FAIL: TestSumUntilNegative/given_positive_values_with_a_zero_and_a_later_negative_value,_it_skips_zeros_and_stops_at_the_first_negative (0.00s)\\n        sample_test.go:258: \\n            \\tError Trace:\\t/tmp/gomut-mutation-3932322748/repo/sample/sample_test.go:258\\n            \\tError:      \\tNot equal: \\n            \\t            \\texpected: 3\\n            \\t            \\tactual  : 0\\n            \\tTest:       \\tTestSumUntilNegative/given_positive_values_with_a_zero_and_a_later_negative_value,_it_skips_zeros_and_stops_at_the_first_negative\\n    --- FAIL: TestSumUntilNegative/given_only_positive_values,_it_sums_them_all (0.00s)\\n        sample_test.go:266: \\n            \\tError Trace:\\t/tmp/gomut-mutation-3932322748/repo/sample/sample_test.go:266\\n            \\tError:      \\tNot equal: \\n            \\t            \\texpected: 9\\n            \\t            \\tactual  : 0\\n            \\tTest:       \\tTestSumUntilNegative/given_only_positive_values,_it_sums_them_all\\nFAIL\\nFAIL\\tgithub.com/goropikari/gomut/sample\\t0.005s\\nFAIL\"}}\n{\"target\":{\"mode\":\"package\",\"value\":\"./sample\"},\"started_at\":\"2026-12-14T01:20:20+09:00\",\"command\":\"/tmp/gomut-gocache/a8/a8ea559341cd907343292ba9593d8691378485cfd7614246019c4efde7678a03-d/gomut ./sample --jsonl --progress=off\",\"summary\":{\"total\":22,\"killed\":12,\"lived\":4,\"not_covered\":0,\"timed_out\":0,\"not_viable\":6},\"mutation\":{\"file\":\"sample/sample.go\",\"line\":146,\"kind\":\"guard_clause\",\"original\":\"total\",\"replacement\":\"nil\",\"result\":\"NOT VIABLE\",\"message\":\"# github.com/goropikari/gomut/sample\\nsample/sample.go:146:9: cannot use nil as int value in return statement\\nFAIL\\tgithub.com/goropikari/gomut/sample [build failed]\\nFAIL\"}}\n{\"target\":{\"mode\":\"package\",\"value\":\"./sample\"},\"started_at\":\"2026-12-14T01:20:20+09:00\",\"command\":\"/tmp/gomut-gocache/a8/a8ea559341cd907343292ba9593d8691378485cfd7614246019c4efde7678a03-d/gomut ./sample --jsonl --progress=off\",\"summary\":{\"total\":23,\"killed\":12,\"lived\":5,\"not_covered\":0,\"timed_out\":0,\"not_viable\":6},\"mutation\":{\"file\":\"sample/sample.go\",\"line\":161,\"kind\":\"comparison_operator\",\"original\":\"\\u003c\",\"replacement\":\"\\u003c=\",\"result\":\"LIVED\",\"message\":\"ok  \\tgithub.com/goropikari/gomut/sample\\t0.005s\"}}\n{\"target\":{\"mode\":\"package\",\"value\":\"./sample\"},\"started_at\":\"2026-12-14T01:20:20+09:00\",\"command\":\"/tmp/gomut-gocache/a8/a8ea559341cd907343292ba9593d8691378485cfd7614246019c4efde7678a03-d/gomut ./sample --jsonl --progress=off\",\"summary\":{\"total\":24,\"killed\":13,\"lived\":5,\"not_covered\":0,\"timed_out\":0,\"not_viable\":6},\"mutation\":{\"file\":\"sample/sample.go\",\"line\":165,\"kind\":\"guard_clause\",\"original\":\"err\",\"replacement\":\"nil\",\"result\":\"KILLED\",\"message\":\"--- FAIL: TestValidateQuantity (0.00s)\\n    --- FAIL: TestValidateQuantity/given_a_negative_quantity,_it_returns_an_error (0.00s)\\n        sample_test.go:276: \\n            \\tError Trace:\\t/tmp/gomut-mutation-2945552393/repo/sample/sample_test.go:276\\n            \\tError:      \\tAn error is expected but got nil.\\n            \\tTest:       \\tTestValidateQuantity/given_a_negative_quantity,_it_returns_an_error\\nFAIL\\nFAIL\\tgithub.com/goropikari/gomut/sample\\t0.005s\\nFAIL\"}}\n{\"target\":{\"mode\":\"package\",\"value\":\"./sample\"},\"started_at\":\"2026-12-14T01:20:20+09:00\",\"command\":\"/tmp/gomut-gocache/a8/a8ea559341cd907343292ba9593d8691378485cfd7614246019c4efde7678a03-d/gomut ./sample --jsonl --progress=off\",\"summary\":{\"total\":25,\"killed\":13,\"lived\":6,\"not_covered\":0,\"timed_out\":0,\"not_viable\":6},\"mutation\":{\"file\":\"sample/sample.go\",\"line\":225,\"kind\":\"comparison_operator\",\"original\":\"\\u003c\",\"replacement\":\"\\u003c=\",\"result\":\"LIVED\",\"message\":\"ok  \\tgithub.com/goropikari/gomut/sample\\t0.004s\"}}\n\nCreating isolated temporary copy...\nUsing isolated copy: /tmp/gomut-run-2097339484/repo\nMutation summary\n  total: 25\n  killed: 13\n  lived: 6\n  not covered: 0\n  timed out: 0\n  not viable: 6"
+      "evidence": "e/sample.go\",\"line\":139,\"kind\":\"comparison_operator\",\"original\":\"==\",\"replacement\":\"!=\",\"result\":\"KILLED\",\"message\":\"--- FAIL: TestSumUntilNegative (0.00s)\\n    --- FAIL: TestSumUntilNegative/given_positive_values_with_a_zero_and_a_later_negative_value,_it_skips_zeros_and_stops_at_the_first_negative (0.00s)\\n        sample_test.go:258: \\n            \\tError Trace:\\t/tmp/gomut-mutation-115300168/repo/sample/sample_test.go:258\\n            \\tError:      \\tNot equal: \\n            \\t            \\texpected: 3\\n            \\t            \\tactual  : 0\\n            \\tTest:       \\tTestSumUntilNegative/given_positive_values_with_a_zero_and_a_later_negative_value,_it_skips_zeros_and_stops_at_the_first_negative\\n    --- FAIL: TestSumUntilNegative/given_only_positive_values,_it_sums_them_all (0.00s)\\n        sample_test.go:266: \\n            \\tError Trace:\\t/tmp/gomut-mutation-115300168/repo/sample/sample_test.go:266\\n            \\tError:      \\tNot equal: \\n            \\t            \\texpected: 9\\n            \\t            \\tactual  : 0\\n            \\tTest:       \\tTestSumUntilNegative/given_only_positive_values,_it_sums_them_all\\nFAIL\\nFAIL\\tgithub.com/goropikari/gomut/sample\\t0.005s\\nFAIL\"}}\n{\"target\":{\"mode\":\"package\",\"value\":\"./sample\"},\"started_at\":\"2026-12-14T01:27:08+09:00\",\"command\":\"/tmp/gomut-gocache/02/02b23e0a0b0ef2fbd58745f0d620919f4b67929dd17fb486b7933142a7cd2ff7-d/gomut ./sample --jsonl --progress=off\",\"summary\":{\"total\":22,\"killed\":12,\"lived\":4,\"not_covered\":0,\"timed_out\":0,\"not_viable\":6},\"mutation\":{\"file\":\"sample/sample.go\",\"line\":146,\"kind\":\"guard_clause\",\"original\":\"total\",\"replacement\":\"nil\",\"result\":\"NOT VIABLE\",\"message\":\"# github.com/goropikari/gomut/sample\\nsample/sample.go:146:9: cannot use nil as int value in return statement\\nFAIL\\tgithub.com/goropikari/gomut/sample [build failed]\\nFAIL\"}}\n{\"target\":{\"mode\":\"package\",\"value\":\"./sample\"},\"started_at\":\"2026-12-14T01:27:08+09:00\",\"command\":\"/tmp/gomut-gocache/02/02b23e0a0b0ef2fbd58745f0d620919f4b67929dd17fb486b7933142a7cd2ff7-d/gomut ./sample --jsonl --progress=off\",\"summary\":{\"total\":23,\"killed\":12,\"lived\":5,\"not_covered\":0,\"timed_out\":0,\"not_viable\":6},\"mutation\":{\"file\":\"sample/sample.go\",\"line\":161,\"kind\":\"comparison_operator\",\"original\":\"\\u003c\",\"replacement\":\"\\u003c=\",\"result\":\"LIVED\",\"message\":\"ok  \\tgithub.com/goropikari/gomut/sample\\t0.005s\"}}\n{\"target\":{\"mode\":\"package\",\"value\":\"./sample\"},\"started_at\":\"2026-12-14T01:27:08+09:00\",\"command\":\"/tmp/gomut-gocache/02/02b23e0a0b0ef2fbd58745f0d620919f4b67929dd17fb486b7933142a7cd2ff7-d/gomut ./sample --jsonl --progress=off\",\"summary\":{\"total\":24,\"killed\":13,\"lived\":5,\"not_covered\":0,\"timed_out\":0,\"not_viable\":6},\"mutation\":{\"file\":\"sample/sample.go\",\"line\":165,\"kind\":\"guard_clause\",\"original\":\"err\",\"replacement\":\"nil\",\"result\":\"KILLED\",\"message\":\"--- FAIL: TestValidateQuantity (0.00s)\\n    --- FAIL: TestValidateQuantity/given_a_negative_quantity,_it_returns_an_error (0.00s)\\n        sample_test.go:276: \\n            \\tError Trace:\\t/tmp/gomut-mutation-3621425774/repo/sample/sample_test.go:276\\n            \\tError:      \\tAn error is expected but got nil.\\n            \\tTest:       \\tTestValidateQuantity/given_a_negative_quantity,_it_returns_an_error\\nFAIL\\nFAIL\\tgithub.com/goropikari/gomut/sample\\t0.005s\\nFAIL\"}}\n{\"target\":{\"mode\":\"package\",\"value\":\"./sample\"},\"started_at\":\"2026-12-14T01:27:08+09:00\",\"command\":\"/tmp/gomut-gocache/02/02b23e0a0b0ef2fbd58745f0d620919f4b67929dd17fb486b7933142a7cd2ff7-d/gomut ./sample --jsonl --progress=off\",\"summary\":{\"total\":25,\"killed\":13,\"lived\":6,\"not_covered\":0,\"timed_out\":0,\"not_viable\":6},\"mutation\":{\"file\":\"sample/sample.go\",\"line\":225,\"kind\":\"comparison_operator\",\"original\":\"\\u003c\",\"replacement\":\"\\u003c=\",\"result\":\"LIVED\",\"message\":\"ok  \\tgithub.com/goropikari/gomut/sample\\t0.006s\"}}\n\nCreating isolated temporary copy...\nUsing isolated copy: /tmp/gomut-run-3271440000/repo\nMutation summary\n  total: 25\n  killed: 13\n  lived: 6\n  not covered: 0\n  timed out: 0\n  not viable: 6"
     },
     {
       "id": "goaaa-diff",
@@ -78,10 +78,10 @@
     },
     {
       "id": "gormalias",
-      "status": "PASS",
+      "status": "FAIL",
       "command": "gormalias ./...",
-      "exit_code": 0,
-      "evidence": ""
+      "exit_code": 1,
+      "evidence": "Usage:\n  gormalias [flags] <package-pattern> [package-pattern...]\n\nExamples:\n  # 変更候補を確認する（dry-run）\n  gormalias ./...\n\n  # cmd と internal の変更を適用し、go test で検証する\n  gormalias -w ./cmd/... ./internal/...\n\n  # 変更を適用するが、go test は実行しない\n  gormalias -w -test=false ./...\n\nFlags:\n  -h, --help    help for gormalias\n      --test    -w で変更した後に go test を実行します（false で無効化） (default true)\n  -w, --write   変更をファイルへ書き込みます（デフォルトは dry-run）\n\n\nError: load package github.com/goropikari/gomut/internal/gomut/result: [/home/ubuntu/workspace/github/gomut/internal/gomut/result/filter.go:1:1: package requires newer Go version go1.27 (application built with go1.26) /home/ubuntu/workspace/github/gomut/internal/gomut/result/filter.go:4:2: could not import fmt (reading /tmp/gomut-gocache/9c/9c0e9058cd94a74eabcaf13da461f7b55949bbc52dbc48e758fd3d079d31a1c1-d: internal error in importing \"fmt\" (cannot decode \"fmt\", export data version 5 is greater than maximum supported version 4); please report an issue) /home/ubuntu/workspace/github/gomut/internal/gomut/result/filter.go:5:2: could not import strings (reading /tmp/gomut-gocache/76/7604c4ece9bc7756140fb8f0274dffdd82fde532d60e6166f3fd49bd00bf2a98-d: internal error in importing \"strings\" (cannot decode \"strings\", export data version 5 is greater than maximum supported version 4); please report an issue)]\ngormalias: load package github.com/goropikari/gomut/internal/gomut/result: [/home/ubuntu/workspace/github/gomut/internal/gomut/result/filter.go:1:1: package requires newer Go version go1.27 (application built with go1.26) /home/ubuntu/workspace/github/gomut/internal/gomut/result/filter.go:4:2: could not import fmt (reading /tmp/gomut-gocache/9c/9c0e9058cd94a74eabcaf13da461f7b55949bbc52dbc48e758fd3d079d31a1c1-d: internal error in importing \"fmt\" (cannot decode \"fmt\", export data version 5 is greater than maximum supported version 4); please report an issue) /home/ubuntu/workspace/github/gomut/internal/gomut/result/filter.go:5:2: could not import strings (reading /tmp/gomut-gocache/76/7604c4ece9bc7756140fb8f0274dffdd82fde532d60e6166f3fd49bd00bf2a98-d: internal error in importing \"strings\" (cannot decode \"strings\", export data version 5 is greater than maximum supported version 4); please report an issue)]"
     },
     {
       "id": "code-strength",
@@ -93,18 +93,7 @@
   ],
   "findings": [],
   "changed_scope": [
-    ".gitignore",
-    ".quality/state.json",
-    "README.ja.md",
-    "README.md",
-    "graphify-out/GRAPH_REPORT.md",
-    "graphify-out/graph.json",
-    "internal/gomut/command.go",
-    "internal/gomut/config.go",
-    "internal/gomut/discovery.go",
-    "internal/gomut/integration/package_pattern_test.go",
-    "internal/gomut/runner.go",
-    ".codex/"
+    ".quality/state.json"
   ],
   "notes": [
     "Mechanical result only; semantic review is still required."
