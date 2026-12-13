@@ -98,7 +98,7 @@ var unaryMutationSpecs = map[token.Token]unaryMutationSpec{
 	token.XOR: {kind: result.MutationKindUnaryBitwiseNot},
 }
 
-func mutationCandidateFromNode(root string, fset *token.FileSet, src []byte, astFile *ast.File, file, pkg string, node ast.Node, ancestors []ast.Node, target result.Target) (result.Candidate, bool) {
+func mutationCandidateFromNode(root string, fset *token.FileSet, src []byte, file, pkg string, node ast.Node, ancestors []ast.Node, target result.Target) (result.Candidate, bool) {
 	finders := []func() (result.Candidate, bool){
 		func() (result.Candidate, bool) {
 			return mutationFromBinaryNode(root, fset, src, file, pkg, node, target)
@@ -107,7 +107,7 @@ func mutationCandidateFromNode(root string, fset *token.FileSet, src []byte, ast
 			return mutationFromBooleanNode(root, fset, src, file, pkg, node, target)
 		},
 		func() (result.Candidate, bool) {
-			return mutationFromBasicLitNode(root, fset, src, astFile, file, pkg, node, target)
+			return mutationFromBasicLitNode(root, fset, src, file, pkg, node, target)
 		},
 		func() (result.Candidate, bool) {
 			return mutationFromUnaryNode(root, fset, src, file, pkg, node, target)
@@ -166,31 +166,13 @@ func mutationFromBooleanNode(root string, fset *token.FileSet, src []byte, file,
 	return mutationFromBooleanLiteral(root, fset, src, file, pkg, ident, target)
 }
 
-func mutationFromBasicLitNode(root string, fset *token.FileSet, src []byte, astFile *ast.File, file, pkg string, node ast.Node, target result.Target) (result.Candidate, bool) {
+func mutationFromBasicLitNode(root string, fset *token.FileSet, src []byte, file, pkg string, node ast.Node, target result.Target) (result.Candidate, bool) {
 	basicLit, ok := node.(*ast.BasicLit)
 	if !ok {
 		return result.Candidate{}, false
 	}
 
-	if isImportPathBasicLit(astFile, basicLit) {
-		return result.Candidate{}, false
-	}
-
 	return mutationFromBasicLit(root, fset, src, file, pkg, basicLit, target)
-}
-
-func isImportPathBasicLit(astFile *ast.File, node *ast.BasicLit) bool {
-	if astFile == nil || node == nil {
-		return false
-	}
-
-	for _, spec := range astFile.Imports {
-		if spec != nil && spec.Path == node {
-			return true
-		}
-	}
-
-	return false
 }
 
 func mutationFromUnaryNode(root string, fset *token.FileSet, src []byte, file, pkg string, node ast.Node, target result.Target) (result.Candidate, bool) {

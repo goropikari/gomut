@@ -254,6 +254,8 @@ Mutation runs use the baseline `go test` coverage profile to select candidates. 
 
 ## Exclusions
 
+Candidate discovery automatically skips import declarations and calls to standard package-level logging functions such as `log.Printf` and `slog.Info`, including their arguments. Aliased and dot imports are supported. Calls such as `log.Fatal` and `log.Panic` remain eligible for mutation because they affect control flow.
+
 `gomut` supports multiple exclusion rules:
 
 - File patterns configured in `.gomut.yaml` with `exclude`

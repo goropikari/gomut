@@ -244,6 +244,8 @@ JSON Schema は [docs/jsonl-record.schema.json](docs/jsonl-record.schema.json) �
 
 ## 除外ルール
 
+候補の探索時に、import 宣言と、`log.Printf` や `slog.Info` など標準ライブラリのパッケージレベルのログ出力関数呼び出しを引数ごと除外します。別名 import とドット import にも対応します。制御フローに影響する `log.Fatal` や `log.Panic` などは引き続き変異の対象です。
+
 `gomut` は複数の除外ルールに対応しています。
 
 - `.gomut.yaml` の `exclude` によるファイルパターン指定

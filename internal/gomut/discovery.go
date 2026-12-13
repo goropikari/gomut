@@ -101,6 +101,7 @@ func discoverFileCandidates(root, pkg, file string, target result.Target, covera
 
 	covered := coverage[repoRel(root, file)]
 	sourceFile := fset.File(astFile.Pos())
+	logImports := loggingImports(astFile.Imports)
 
 	var (
 		candidates []result.Candidate
@@ -108,7 +109,11 @@ func discoverFileCandidates(root, pkg, file string, target result.Target, covera
 	)
 
 	ast.PreorderStack(astFile, nil, func(n ast.Node, ancestors []ast.Node) bool {
-		if candidate, ok := mutationCandidateFromNode(root, fset, src, astFile, file, pkg, n, ancestors, target); ok {
+		if skipMutationSubtree(n, logImports) {
+			return false
+		}
+
+		if candidate, ok := mutationCandidateFromNode(root, fset, src, file, pkg, n, ancestors, target); ok {
 			if !kindFilter.Matches(candidate.Kind) {
 				return true
 			}

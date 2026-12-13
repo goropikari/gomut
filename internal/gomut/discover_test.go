@@ -252,6 +252,56 @@ func Greeting() string {
 		assert.NotContains(t, []string{`"errors"`, `"encoding/json"`, `"net/http/pprof"`, `"math"`}, stringLiterals[0].Original)
 	})
 
+	t.Run("given standard logging calls, it skips their arguments and keeps nearby logic", func(t *testing.T) {
+		// Arrange
+		root := t.TempDir()
+		require.NoError(t, os.WriteFile(filepath.Join(root, "go.mod"), []byte("module example.com/mut\n\ngo 1.26\n"), 0o600))
+		require.NoError(t, os.WriteFile(filepath.Join(root, "sample.go"), []byte(`package sample
+
+import (
+	"log"
+	. "log"
+	diagnostics "log/slog"
+)
+
+type reporter struct{}
+
+func (reporter) Info(string) {}
+
+func calculate(n int) int {
+	log.Printf(
+		"progress %d",
+		n + 1,
+	)
+	diagnostics.Info("progress", "ready", n > 2); n += 3
+	Println("dot import")
+	log.Panic("panic")
+	{
+		diagnostics := reporter{}
+		diagnostics.Info("application")
+	}
+	return n
+}
+`), 0o600))
+
+		// Act
+		candidates, err := gomut.DiscoverCandidates(root, []string{"."}, result.Target{
+	Mode:  result.TargetModePackage,
+	Value: ".",
+}, nil)
+
+		// Assert
+		require.NoError(t, err)
+
+		var originals []string
+
+		for _, candidate := range candidates {
+			originals = append(originals, candidate.Original)
+		}
+
+		assert.ElementsMatch(t, []string{"3", "+=", `"panic"`, `"application"`, "n"}, originals)
+	})
+
 	t.Run("given loop branches, it discovers break and continue only inside loops", func(t *testing.T) {
 		// Arrange
 		root := t.TempDir()
